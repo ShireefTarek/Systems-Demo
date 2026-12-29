@@ -80,7 +80,7 @@ def main(white, dark, out):
         o = size(np.clip(o, 0, 255), cv2.INTER_LANCZOS4); o = np.clip(o + .5*(o-cv2.GaussianBlur(o, (0, 0), 1.3)), 0, 255)
         o[cv2.dilate(mask, np.ones((9, 9))) == 0] = 90
         p = out/f'{n:03d}.webp'; cv2.imwrite(str(p), o.astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 74]); total += p.stat().st_size
-        cv2.imwrite(str(small/p.name), cv2.resize(o, (ow//2, oh//2), interpolation=cv2.INTER_AREA).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 74])   # phones
+        cv2.imwrite(str(small/p.name), cv2.resize(o, (360, 846), interpolation=cv2.INTER_AREA).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 74])   # phones
     json.dump({'frames': N, 'width': ow, 'height': oh}, open(out/'spin.json', 'w')); print(f'{N} frames {ow}x{oh}, {total/1e6:.1f} MB')
 
 main(*sys.argv[1:4])

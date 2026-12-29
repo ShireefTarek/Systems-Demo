@@ -38,7 +38,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click
     const mv = e => { const b = cv.getBoundingClientRect(); P.touched = true; P.tx = (e.clientX - b.left) / b.width; P.ty = (e.clientY - b.top) / b.height }; cv.addEventListener('pointermove', mv); cv.addEventListener('pointerdown', mv); cv.addEventListener('pointerleave', () => { P.touched = false; auto = 0 });
     new IntersectionObserver(x => P.vis = x[0].isIntersecting).observe(cv);
   };
-  im.src = 'assets/img/face.webp';
+  im.src = 'assets/img/face' + (matchMedia('(max-width:600px),(max-height:500px)').matches?'-s':'') + '.webp';
 })();
 
 /* ---------- skin section, drawn ---------- */

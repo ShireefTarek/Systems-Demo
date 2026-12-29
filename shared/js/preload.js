@@ -3,7 +3,7 @@
 (() => {
   const el = document.getElementById('pre'), root = document.documentElement, o = window.PRE = window.PRE || {}, x = o.extra || 0, say = el.querySelector('[data-p]'), skip = el.querySelector('button');
   let seen = false; try { seen = (sessionStorage.preAll || '').includes(location.pathname + '|'); } catch { }
-  const min = seen ? 500 : 1700, born = performance.now(); let total = 1, done = 0, own = 0, shown = 0, prev = born, moved = born, open = false;
+  const min = seen ? 350 : 900, born = performance.now(); let total = 1, done = 0, own = 0, shown = 0, prev = born, moved = born, open = false;
   el.style.animation = 'none'; root.classList.add('pre-on');
   const tick = () => { done++; moved = performance.now() }, target = () => (1 - x) * done / total + x * own;
   o.report = f => { own = f; moved = performance.now() };

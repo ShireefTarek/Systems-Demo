@@ -1,7 +1,8 @@
 gsap.registerPlugin(ScrollTrigger);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, N = 120;
-const small = Math.min(innerWidth, innerHeight) * devicePixelRatio < 900, base = 'assets/spin/' + (small ? 's/' : '');
-const W = small ? 300 : 600, H = small ? 705 : 1410, ar = n => n.toLocaleString('ar-EG');
+/* the big set is only for screens that can show it */
+const small = matchMedia('(pointer:coarse)').matches || document.getElementById('can').clientHeight * devicePixelRatio < 950, READY = 30, base = 'assets/spin/' + (small ? 's/' : '');
+const W = small ? 360 : 600, H = small ? 846 : 1410, ar = n => n.toLocaleString('ar-EG');
 const frames = Array(N), views = [], load = document.querySelector('.load');
 const once = src => { const i = new Image(); i.src = src; return i.decode().then(() => i) }, img = src => once(src).catch(() => once(src + '?r'));
 
@@ -29,14 +30,14 @@ for (let i = 0; i < 6; i++) {
   if (!calm) c.addEventListener('pointerenter', () => gsap.isTweening(v) || gsap.to(v, { at: v.at + N, duration: 1.6, ease: 'power2.inOut', onUpdate: () => v.draw() }));
 }
 
-/* coarse frames first, so the can turns almost at once */
+/* every fourth frame opens the page as a full smooth turn, the rest fill in between while it is used */
 (async () => {
   mask = await img('assets/spin/mask.webp');
-  const order = []; for (const s of [120, 20, 10, 5, 1]) for (let i = 0; i < N; i += s) if (!order.includes(i)) order.push(i);
+  const order = []; for (const s of [20, 4, 2, 1]) for (let i = 0; i < N; i += s) if (!order.includes(i)) order.push(i);
   let done = 0, q = 0;
   const worker = async () => { while (q < N) { const i = order[q++]; try { frames[i] = await img(base + String(i).padStart(3, '0') + '.webp') } catch { } done++;
-    load.textContent = done < N ? `بنجهز اللفة ${ar(Math.round(done / N * 100))}٪` : 'اسحب الكان يمين أو شمال';
-    if (done === 1 || done % 10 === 0 || done === N) views.forEach(v => v.draw(true)); window.PRE?.report(done / N); } };
+    load.textContent = done < READY ? `بنجهز اللفة ${ar(Math.round(done / READY * 100))}٪` : 'اسحب الكان يمين أو شمال';
+    if (done === 1 || done % 10 === 0 || done === N) views.forEach(v => v.draw(true)); window.PRE?.report(Math.min(1, done / READY)); } };
   await Promise.all(Array.from({ length: 8 }, worker));
 })();
 

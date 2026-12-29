@@ -7,7 +7,7 @@
 <meta property="og:title" content="ليان | عيادة جلدية"><meta property="og:type" content="website"><meta property="og:image" content="https://shireeftarek.github.io/Systems-Demo/shared/shots/layan.jpg">
 <meta name="description" content="عيادة ليان للجلدية: نشوف بشرتك كويس قبل ما نقترح أي حاجة.">
 <meta name="theme-color" content="#dfeae8">
-<link rel="preload" as="image" href="assets/img/face.webp">
+<link rel="preload" as="image" href="assets/img/face-s.webp" media="(max-width:600px),(max-height:500px)"><link rel="preload" as="image" href="assets/img/face.webp" media="(min-width:600.02px) and (min-height:500.02px)">
 <link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="../shared/preload.css"><link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
 #pre{--r:0px;background:#dfeae8;color:#17464a;-webkit-mask:radial-gradient(circle at 50% 46%,transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at 50% 46%,transparent var(--r),#000 calc(var(--r) + 1px));transition:--r 1.1s cubic-bezier(.7,0,.3,1)}#pre.go{--r:120vmax}
 #pre .lens{position:absolute;left:50%;top:46%;width:min(66vw,46svh);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center}#pre .lens>*{grid-area:1/1}
 #pre svg{width:100%;height:100%;transform:rotate(-90deg)}#pre .lens span{font:500 min(23vw,16svh)/1 'Markazi Text',serif;will-change:filter;padding-bottom:.12em}#pre.go .lens{opacity:0;transition:opacity .25s}</style><div class="lens" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="#fff" fill-opacity=".55" stroke="#17464a" stroke-opacity=".18" stroke-width="5"/><circle class="ring" cx="100" cy="100" r="95" pathLength="100" fill="none" stroke="#17464a" stroke-width="5" stroke-dasharray="0 100"/></svg><span>ليان</span></div><p>بنظبط العدسة <span data-p>٠٪</span></p><button type="button" hidden>ادخل من غير ما تستنى</button></div><noscript><style>#pre{display:none}</style></noscript>
-<script>PRE={files:['assets/img/face.webp'],out:1150,draw(p,e){e.querySelector('.ring').setAttribute('stroke-dasharray',p*100+' 100');const t=e.querySelector('.lens span');t.style.filter=`blur(${((1-p)**1.4*26).toFixed(1)}px)`;t.style.scale=1.35-.35*p}}</script><script src="../shared/js/preload.js"></script><!-- /loader -->
+<script>PRE={files:['assets/img/face'+(matchMedia('(max-width:600px),(max-height:500px)').matches?'-s':'')+'.webp'],out:1150,draw(p,e){e.querySelector('.ring').setAttribute('stroke-dasharray',p*100+' 100');const t=e.querySelector('.lens span');t.style.filter=`blur(${((1-p)**1.4*26).toFixed(1)}px)`;t.style.scale=1.35-.35*p}}</script><script src="../shared/js/preload.js"></script><!-- /loader -->
 <header><a class="mark" href="#top">ليان</a><nav aria-label="أقسام الصفحة"><a href="#depth">العلاجات</a><a href="#visit">أول زيارة</a><a href="#book">احجز</a></nav></header>
 <main id="top">
 <section class="hero">
@@ -37,14 +37,14 @@
 </section>
 
 <section id="visit" class="visit">
-  <img src="assets/img/jar.webp" alt="إيد ماسكة برطمان جل أزرق شفاف" loading="lazy">
+  <picture><source media="(max-width:600px),(max-height:500px)" srcset="assets/img/jar-s.webp"><img src="assets/img/jar.webp" alt="إيد ماسكة برطمان جل أزرق شفاف"></picture>
   <div><h2>أول زيارة، أربعين دقيقة</h2>
   <p>عشر دقايق أسئلة، وعشرين دقيقة بالعدسة والضوء المستقطب، وعشرة نكتب فيهم الخطة سوا. لو بشرتك مش محتاجة حاجة هنقولك كده وتمشي.</p>
   <p class="price">الكشف <b>٦٠٠ جنيه</b>، ومتابعة أول شهر من ضمنه.</p></div>
 </section>
 
 <section id="book" class="book">
-  <div class="glass" aria-hidden="true"><img src="assets/img/gel.webp" alt="" loading="lazy"></div>
+  <div class="glass" aria-hidden="true"><picture><source media="(max-width:600px),(max-height:500px)" srcset="assets/img/gel-s.webp"><img src="assets/img/gel.webp" alt=""></picture></div>
   <form id="form"><h2>احجز معادك</h2>
     <fieldset><legend>اليوم</legend><div id="days" class="pick"></div></fieldset>
     <fieldset><legend>الساعة</legend><div id="hours" class="pick"></div></fieldset>

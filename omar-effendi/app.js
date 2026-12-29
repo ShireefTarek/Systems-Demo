@@ -44,7 +44,7 @@ if (!calm) gsap.timeline({ scrollTrigger: { trigger: '.front', start: 'top top',
 
 /* ---------- lift ---------- */
 const shaft = $('.shaft'), dial = $('.dial'), L = $('.door .gate.l'), R = $('.door .gate.r'), keys = $('.keys'), st = { p: 0 };
-shaft.innerHTML = floors.map(f => `<img src="assets/img/${f.k}.webp" alt="${f.alt}">`).join(''); const imgs = [...shaft.children];
+shaft.innerHTML = floors.map(f => `<img src="assets/img/${f.k}${matchMedia('(max-width:600px),(max-height:500px)').matches?'-s':''}.webp" alt="${f.alt}">`).join(''); const imgs = [...shaft.children];
 const ang = i => -72 + i * 36, names = ['أ', '١', '٢', '٣', '٤'];
 dial.innerHTML = `<path d="M10 206a190 190 0 0 1 380 0z" fill="#c9983a" stroke="#7d5a17" stroke-width="4"/><path d="M34 204a166 166 0 0 1 332 0z" fill="#fbf6e4" stroke="#7d5a17" stroke-width="3"/>` + names.map((n, i) => { const a = (ang(i) - 90) * Math.PI / 180; return `<text x="${200 + Math.cos(a) * 130}" y="${204 + Math.sin(a) * 130 + 13}" text-anchor="middle" font-family="Aref Ruqaa" font-weight="700" font-size="40" fill="#12463a">${n}</text>` }).join('') + `<g id="needle"><path d="M192 204L200 92l8 112z" fill="#8c2230"/></g><circle cx="200" cy="204" r="17" fill="#c9983a" stroke="#7d5a17" stroke-width="3"/>`;
 keys.innerHTML = names.map((n, i) => `<button aria-label="${floors[i].at}: ${floors[i].n}">${n}</button>`).join(''); [...keys.children].forEach((b, i) => b.addEventListener('click', () => toFloor(i)));
