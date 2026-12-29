@@ -11,9 +11,9 @@ const port = (k, name, dx, dy, anchor = 'start') => { const [x, y] = C.cities[k]
 let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 const svg = $('#chart');
 const rose = Array.from({ length: 72 }, (_, i) => `<path d="M0-${i % 9 ? 53 : 48}V-58" transform="rotate(${i * 5})"/>`).join('');
-svg.innerHTML = `<style>.p{font:700 13px Changa}.sea{font:italic 500 17px Changa;fill:#5b8fa3}.s{font:400 6.5px Changa;fill:#5b8fa3}</style>
-<defs><path id="land" d="${C.land}"/></defs><rect x="-900" y="-900" width="3600" height="2700" fill="#eef6f7"/>
-<use href="#land" fill="none" stroke="#dcecf0" stroke-width="46" stroke-linejoin="round"/><use href="#land" fill="none" stroke="#bfdce4" stroke-width="20" stroke-linejoin="round"/>
+svg.innerHTML = `<style>text{text-rendering:geometricPrecision}.p{font:700 13px Changa}.sea{font:italic 500 17px Changa;fill:#5b8fa3}.s{font:400 6.5px Changa;fill:#5b8fa3}</style>
+<defs><path id="land" d="${C.land}"/><path id="halo" d="${C.halo}"/></defs><rect x="-900" y="-900" width="3600" height="2700" fill="#eef6f7"/>
+<use href="#halo" fill="none" stroke="#dcecf0" stroke-width="46" stroke-linejoin="round"/><use href="#halo" fill="none" stroke="#bfdce4" stroke-width="20" stroke-linejoin="round"/>
 <g stroke="#143049" stroke-width=".35" opacity=".45">${C.lat.map(([, y]) => `<path d="M-900 ${y}H2600"/>`).join('')}${C.lon.map(([, x]) => `<path d="M${x}-900V1800"/>`).join('')}</g>
 <g id="snd"></g><use href="#land" fill="#f0dfa8" stroke="#143049" stroke-width=".9"/>
 <g class="s" style="fill:#143049">${C.lon.map(([l, x]) => C.lat.filter((_, i) => i % 3 == 1).map(([, y]) => `<text x="${x + 2}" y="${y - 2}">${l}°E</text>`).join('')).join('')}</g>
@@ -36,7 +36,7 @@ function sail() {
   const sea = Math.min(1, st.t / .9), land = Math.max(0, (st.t - .92) / .08), on = land > 0;
   const line = on ? road : path, L = on ? rl * Math.min(1, land) : len * sea, p = line.getPointAtLength(L), q = line.getPointAtLength(Math.min(on ? rl : len, L + 2)), r = line.getPointAtLength(Math.max(0, L - 2));
   path.style.strokeDashoffset = len * (1 - sea); road.style.strokeDashoffset = rl * (1 - Math.min(1, land));
-  const W = innerWidth, H = innerHeight, wide = W > 860, z = gsap.utils.interpolate(gsap.utils.interpolate(420, 620, Math.sin(sea * Math.PI)), 190, land) * (wide ? 1 : .62), h = z * H / W;
+  const W = innerWidth, H = innerHeight, wide = W > H, z = gsap.utils.interpolate(gsap.utils.interpolate(420, 620, Math.sin(sea * Math.PI)), 190, land) * (wide ? 1 : .62), h = z * H / W;
   ship.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${Math.atan2(q.y - r.y, q.x - r.x) * 57.3}) scale(${z / (wide ? 560 : 300)})`);
   truck.style.display = on ? '' : 'none'; boat.style.display = on ? 'none' : ''; const ks = z / (wide ? 620 : 390); keep.forEach(g => g.setAttribute('transform', `translate(${g.dataset.x} ${g.dataset.y}) scale(${ks})`));
   svg.setAttribute('viewBox', `${p.x - z * (wide ? .36 : .5)} ${p.y - h * (wide ? .52 : .36)} ${z} ${h}`);

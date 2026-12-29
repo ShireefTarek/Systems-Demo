@@ -8,7 +8,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click
 (() => {
   const cv = $('#lens'), gl = cv.getContext('webgl', { antialias: false }), tip = $('#find'), im = new Image();
   /* spots in photo coordinates (0..1) */
-  const spots = [[.62, .47, 'خد حساس للشمس', 'النمش هنا أكتر، يعني المكان ده بياخد شمس أكتر من غيره.'], [.29, .52, 'نمش طبيعي', 'ملوش علاج لأنه مش مشكلة. بس بيقولك إن واقي الشمس مهم.'], [.40, .50, 'مسام الأنف', 'حجمها وراثي. بنقدر ننضفها، مش نقفلها.'], [.42, .82, 'الشفايف', 'أكتر حتة بتتنسي في واقي الشمس.'], [.45, .10, 'الجبهة', 'أول مكان بتبان فيه خطوط التعبير.'], [.55, .30, 'حوالين العين', 'أرق جلد في الوش، فبنتعامل معاه لوحده.']];
+  const spots = [[.62, .47, 'خد حساس للشمس', 'النمش هنا أكتر، يعني المكان ده بياخد شمس أكتر من غيره.'], [.29, .52, 'نمش طبيعي', 'ملوش علاج لأنه مش مشكلة. بس بيقولك إن واقي الشمس مهم.'], [.44, .53, 'مسام الأنف', 'حجمها وراثي. بنقدر ننضفها، مش نقفلها.'], [.42, .82, 'الشفايف', 'أكتر حتة بتتنسي في واقي الشمس.'], [.45, .10, 'الجبهة', 'أول مكان بتبان فيه خطوط التعبير.'], [.55, .30, 'حوالين العين', 'أرق جلد في الوش، فبنتعامل معاه لوحده.']];
   const P = { x: .45, y: .5, tx: .45, ty: .5, touched: false, vis: true };
   im.onload = () => {
     if (!gl) return; const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o }, pr = gl.createProgram();
@@ -24,11 +24,11 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
     const U = n => gl.getUniformLocation(pr, n), u = { res: U('res'), off: U('off'), sc: U('sc'), m: U('m'), r: U('r') }; let sig = '', cur = null;
     const cover = () => { const w = cv.clientWidth, h = cv.clientHeight, ia = im.width / im.height, a = w / h, sx = a > ia ? 1 : a / ia, sy = a > ia ? ia / a : 1; return { w, h, sx, sy, ox: (1 - sx) * .4, oy: (1 - sy) * .4 } };
-    const say = (s, x, y, c, r) => { const wide = tip.offsetWidth, px = gsap.utils.clamp(10, c.w - wide - 10, x + r * .8), py = gsap.utils.clamp(80, c.h - tip.offsetHeight - 14, y + r * .62); tip.style.transform = `translate(${px}px,${py}px)`; if (s === cur) return; cur = s; tip.style.opacity = s ? 1 : 0; if (s) tip.innerHTML = `<b>${s[2]}</b><br>${s[3]}` };
+    const say = (s, x, y, c, r) => { const wide = tip.offsetWidth, up = innerWidth <= innerHeight, px = up ? 12 : gsap.utils.clamp(10, c.w - wide - 10, x > c.w * .55 ? x - wide - r * .35 : x + r * .8), py = gsap.utils.clamp(80, c.h - tip.offsetHeight - 14, y + r * (up ? 1.08 : .62)); tip.style.transform = `translate(${px}px,${py}px)`; if (s === cur) return; cur = s; tip.style.opacity = s ? 1 : 0; if (s) tip.innerHTML = `<b>${s[2]}</b><br>${s[3]}` };
     let auto = 0, leg = 0;
     gsap.ticker.add((t, dt) => {
       if (!P.vis) return; const c = cover(), r = Math.min(c.w, c.h) * (c.w < 600 ? .27 : .2);
-      if (!P.touched) { auto += dt; if (auto > 3200 && !calm) { auto = 0; leg = (leg + 1) % spots.length } const s = spots[leg]; P.tx = (s[0] - c.ox) / c.sx; P.ty = (s[1] - c.oy) / c.sy; P.tx = gsap.utils.clamp(.18, .82, P.tx); P.ty = gsap.utils.clamp(.2, .82, P.ty) }
+      if (!P.touched) { if (!document.querySelector('#pre')) auto += dt; if (auto > 3200 && !calm) { auto = 0; leg = (leg + 1) % spots.length } const s = spots[leg]; P.tx = (s[0] - c.ox) / c.sx; P.ty = (s[1] - c.oy) / c.sy; P.tx = gsap.utils.clamp(.18, .82, P.tx); P.ty = gsap.utils.clamp(.2, .82, P.ty); if (!P.set) { P.set = true; P.x = P.tx; P.y = P.ty } }
       const e = calm ? 1 : P.touched ? .16 : .035; P.x += (P.tx - P.x) * e; P.y += (P.ty - P.y) * e;
       const ix = c.ox + P.x * c.sx, iy = c.oy + P.y * c.sy; let best = null, bd = .11; for (const s of spots) { const d = Math.hypot((s[0] - ix) * 1.5, s[1] - iy); if (d < bd) { bd = d; best = s } } say(best, P.x * c.w, P.y * c.h, c, r);
       const d = Math.min(devicePixelRatio, 2), key = [c.w, c.h, P.x.toFixed(4), P.y.toFixed(4)].join(); if (key === sig) return; sig = key;
@@ -55,7 +55,7 @@ svg.innerHTML = `<rect width="600" height="800" fill="#dfeae8"/>${area(100, 5, .
 <path d="${wave(646, 9, .03, 1)}V1000H-20Z" fill="#f3d591"/>${fat}
 <g id="probe"><circle r="70" fill="#fff" opacity=".22"/><circle r="38" fill="#fff" opacity=".5"/><circle r="11" fill="#17464a"/></g><path id="beam" stroke="#17464a" stroke-width="3" fill="none"/>`;
 const probe = $('#probe'), beam = $('#beam'), at = { d: .06 }, ds = li.map(x => +x.dataset.d);
-const place = () => { const y = 100 + at.d * 690; probe.setAttribute('transform', `translate(480 ${y})`); beam.setAttribute('d', `M480-10V${y - 10}`); const h = innerWidth > 820 ? 0 : 1; svg.setAttribute('viewBox', h ? `0 ${Math.max(0, y - 190)} 600 380` : `0 ${at.d * 110} 600 690`) };
+const place = () => { const y = 100 + at.d * 690; probe.setAttribute('transform', `translate(480 ${y})`); beam.setAttribute('d', `M480-10V${y - 10}`); const cut = svg.parentNode, tallCut = 600 * cut.clientHeight / cut.clientWidth; svg.setAttribute('viewBox', innerWidth <= innerHeight ? `0 ${Math.max(0, y - 190)} 600 380` : tallCut > 690 ? `0 ${at.d * 110} 600 690` : `0 ${gsap.utils.clamp(0, 860 - tallCut, y - tallCut * .6)} 600 ${tallCut}`) };
 const pick = i => li.forEach((x, k) => x.classList.toggle('on', k === i)); pick(0); place(); addEventListener('resize', place);
 const dive = ScrollTrigger.create({ trigger: '.depth', start: 'top top', end: 'bottom bottom', onUpdate: s => { const i = Math.min(3, Math.floor(s.progress * 4)); pick(i); gsap.to(at, { d: ds[i], duration: calm ? 0 : 1, ease: 'power3.out', overwrite: true, onUpdate: place }) } });
 li.forEach((x, i) => x.addEventListener('click', () => go(dive.start + (dive.end - dive.start) * (i + .5) / 4)));
@@ -64,4 +64,4 @@ li.forEach((x, i) => x.addEventListener('click', () => go(dive.start + (dive.end
 const now = new Date(), opts = (id, name, list) => $(id).innerHTML = list.map((t, i) => `<label><input type="radio" name="${name}" value="${t}" ${i ? '' : 'checked'}><span>${t}</span></label>`).join('');
 opts('#days', 'd', [1, 2, 3, 4, 5, 6, 7].map(n => new Date(now.getFullYear(), now.getMonth(), now.getDate() + n)).filter(d => d.getDay() !== 5).slice(0, 5).map(d => d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' })));
 opts('#hours', 'h', ['١١:٠٠ الصبح', '١:٣٠ الضهر', '٤:٠٠ العصر', '٦:٣٠ المغرب', '٨:٠٠ بالليل']);
-$('#form').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target); $('#done').textContent = `${f.get('d')}، ${f.get('h')}. دي نسخة عرض، فالمعاد ما اتبعتش لحد.` });
+$('#form').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target); $('#done').textContent = `اخترت ${f.get('d')}، ${f.get('h')}.` });

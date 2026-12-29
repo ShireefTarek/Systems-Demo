@@ -30,7 +30,7 @@ scene.add(sun, amb, sun.target); scene.fog = new T.Fog(0xcfe0e6, 90, 240); scene
 if (gl) { gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFShadowMap; gl.toneMapping = T.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05 }
 
 const key = [[6.3, '#f3b9a6', '#ff9d6b', 1.6, .9], [8, '#d3e1e2', '#ffdcae', 3, 1.05], [12, '#bfd9e2', '#fff6e4', 3.6, 1.2], [15.5, '#d3dedb', '#ffe3ad', 3.4, 1.15], [17, '#f4bd93', '#ffa45c', 3, 1.05], [17.9, '#5a4f86', '#ff6f4a', 1.1, .75]];
-const c1 = new T.Color(), c2 = new T.Color(), st = { t: 8.6, view: 0 }, out = $('#hour'), range = $('#time'); let dirty = true, user = false;
+const c1 = new T.Color(), c2 = new T.Color(), st = { t: 8.6, view: 0 }, out = $('#hour'), range = $('#time'); let dirty = true, user = false, seen = true, cap = 1.5, slow = 0, lastDraw = 0;
 function setTime(t) {
   st.t = t; let i = key.findIndex(k => k[0] >= t); i = Math.max(1, i < 0 ? key.length - 1 : i); const a = key[i - 1], b = key[i], f = gsap.utils.clamp(0, 1, (t - a[0]) / (b[0] - a[0]));
   scene.background.copy(c1.set(a[1]).lerp(c2.set(b[1]), f)); scene.fog.color.copy(scene.background); sun.color.copy(c1.set(a[2]).lerp(c2.set(b[2]), f)); sun.intensity = a[3] + (b[3] - a[3]) * f; amb.intensity = a[4] + (b[4] - a[4]) * f; amb.color.copy(scene.background);
@@ -41,16 +41,19 @@ function setTime(t) {
 }
 const views = [[[-2, 4.4, 88], [19, 14.5, 0]], [[-30, 20, 66], [16, 11, 0]], [[14, 92, 48], [19, 0, -3]]];
 function frame() {
-  if (!gl || !dirty) return; dirty = false; const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio, 1.75);
+  if (!gl || !dirty || !seen) return; dirty = false; const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio, cap);
   if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { gl.setPixelRatio(dpr); gl.setSize(w, h, false) }
   const v = gsap.utils.clamp(0, 1.999, st.view), i = Math.floor(v), f = v - i, mix = (a, b) => a.map((x, k) => x + (b[k] - x) * f), p = mix(views[i][0], views[i + 1][0]), l = mix(views[i][1], views[i + 1][1]);
-  const asp = w / h, tall = asp < 1.1, back = tall ? Math.min(3.3, 1.5 / asp) : Math.max(1, 1.7 / asp); if (tall) { l[0] = 5; p[0] -= 13.5; l[1] -= 3 } scene.fog.near = 90 * back; scene.fog.far = 260 * back; cam.aspect = asp; cam.fov = 30; cam.position.set(l[0] + (p[0] - l[0]) * back, Math.max(3.4, l[1] + (p[1] - l[1]) * (i ? back : 1)), l[2] + (p[2] - l[2]) * back); cam.lookAt(...l); cam.updateProjectionMatrix(); gl.render(scene, cam);
+  const asp = w / h, tall = asp < 1.1, short = !tall && h < 520, back = tall ? Math.min(3.3, 1.5 / asp) : short ? 1.25 : Math.max(1, 1.7 / asp); if (tall) { l[0] = 5 + 3.2 * Math.max(0, 1 - v); p[0] -= 13.5 - 3.2 * Math.max(0, 1 - v); l[1] -= 3 } if (short) { l[0] += 6; p[0] += 6 } scene.fog.near = 90 * back; scene.fog.far = 260 * back; cam.aspect = asp; cam.fov = 30; cam.position.set(l[0] + (p[0] - l[0]) * back, Math.max(3.4, l[1] + (p[1] - l[1]) * (i ? back : 1)), l[2] + (p[2] - l[2]) * back); cam.lookAt(...l); cam.updateProjectionMatrix(); gl.render(scene, cam);
+  /* on a slow machine, trade a little sharpness for a smooth scroll */
+  const now = performance.now(); if (now - lastDraw < 250) slow = now - lastDraw > 30 ? slow + 1 : Math.max(0, slow - 1); lastDraw = now;
+  if (slow > 8 && cap > .8) { slow = 0; cap = cap > 1 ? 1 : .75; sun.shadow.mapSize.set(1024, 1024); sun.shadow.map?.dispose(); sun.shadow.map = null; dirty = true }
 }
-gsap.ticker.add(frame); addEventListener('resize', () => dirty = true);
+new IntersectionObserver(e => { seen = e[0].isIntersecting }).observe(canvas); gsap.ticker.add(frame); addEventListener('resize', () => dirty = true);
 range.addEventListener('input', () => { user = true; setTime(+range.value) });
 setTime(calm ? 9 : 6.3); if (!calm) gsap.to({ t: 6.3 }, { t: 9, duration: 3.2, ease: 'power2.inOut', onUpdate() { if (!user && scrollY < 20) setTime(this.targets()[0].t) } });
 
-if (!calm) { const l = new Lenis(); l.on('scroll', ScrollTrigger.update); document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); l.scrollTo(a.hash) })) }
+if (!calm) { const l = new Lenis(); l.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => l.raf(t * 1000)); gsap.ticker.lagSmoothing(0); document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); l.scrollTo(a.hash) })) }
 gsap.timeline({ defaults: { ease: 'power1.inOut' }, scrollTrigger: { trigger: '.monument', start: 'top top', end: 'bottom bottom', scrub: calm ? true : .8, onUpdate: s => { if (s.progress > .01 && !user) setTime(9 + s.progress * 7.2) } } })
   .to(st, { view: 1, duration: 1, onUpdate: () => dirty = true }).to('.c1', { autoAlpha: 0, duration: .2 }, .15).fromTo('.c2', { autoAlpha: 0 }, { autoAlpha: 1, duration: .2 }, .7)
   .to('.c2', { autoAlpha: 0, duration: .2 }, 1.25).to(st, { view: 1.999, duration: 1, onUpdate: () => dirty = true }, 1.2).fromTo('.c3', { autoAlpha: 0 }, { autoAlpha: 1, duration: .2 }, 2).to({}, { duration: .3 });

@@ -1,0 +1,11 @@
+/* type grows with very wide screens, and still follows the reader's own browser size */
+html{font-size:clamp(100%,calc(31% + .75vw),165%)}
+html.pre-on{overflow:hidden}
+#pre{position:fixed;inset:0;z-index:99;overflow:hidden;text-align:center;animation:pre-out 0s 60s forwards}
+#pre p{position:absolute;inset-inline:0;bottom:5svh;z-index:5;margin:0;font-size:1.15rem;line-height:1.6;max-width:none}
+#pre [data-p]{font-size:1.5em;font-weight:700;display:inline-block;min-width:3.2em}
+#pre button{position:absolute;bottom:calc(5svh + 3.6rem);left:50%;transform:translateX(-50%);z-index:6;font:inherit;font-weight:700;line-height:1.6;min-height:46px;padding:8px 24px;border:2px solid;background:none;color:inherit;cursor:pointer;border-radius:0;box-shadow:none}
+#pre button[hidden]{display:none}
+#pre.go{pointer-events:none}
+@keyframes pre-out{to{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#pre,#pre *{animation-duration:0s!important}#pre.go{opacity:0!important;transition:opacity .25s!important}}

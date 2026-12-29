@@ -3,7 +3,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, N = 120;
 const small = Math.min(innerWidth, innerHeight) * devicePixelRatio < 900, base = 'assets/spin/' + (small ? 's/' : '');
 const W = small ? 300 : 600, H = small ? 705 : 1410, ar = n => n.toLocaleString('ar-EG');
 const frames = Array(N), views = [], load = document.querySelector('.load');
-const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+const once = src => { const i = new Image(); i.src = src; return i.decode().then(() => i) }, img = src => once(src).catch(() => once(src + '?r'));
 
 /* every canvas shows the nearest loaded frame, cut out by the shared mask */
 let mask;
@@ -36,7 +36,7 @@ for (let i = 0; i < 6; i++) {
   let done = 0, q = 0;
   const worker = async () => { while (q < N) { const i = order[q++]; try { frames[i] = await img(base + String(i).padStart(3, '0') + '.webp') } catch { } done++;
     load.textContent = done < N ? `بنجهز اللفة ${ar(Math.round(done / N * 100))}٪` : 'اسحب الكان يمين أو شمال';
-    if (done === 1 || done % 10 === 0 || done === N) views.forEach(v => v.draw(true)); } };
+    if (done === 1 || done % 10 === 0 || done === N) views.forEach(v => v.draw(true)); window.PRE?.report(done / N); } };
   await Promise.all(Array.from({ length: 8 }, worker));
 })();
 
