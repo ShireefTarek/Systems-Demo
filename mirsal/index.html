@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مرسال | شحن ولوجستيات</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23143049'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23b8186f'/%3E%3C/svg%3E">
+<meta property="og:title" content="مرسال | شحن ولوجستيات"><meta property="og:type" content="website"><meta property="og:image" content="https://shireeftarek.github.io/Systems-Demo/shared/shots/mirsal.jpg">
+<meta name="description" content="مرسال بينقل الحاوية من المصنع لحد مخزنك. نموذج عرض لشركة تخيلية.">
+<meta name="theme-color" content="#cfe3e8">
+<link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="mark" href="#top"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M2 30q9-10 18 0t18 0 18 0"/><path d="M8 20V8h16v12M28 20V8h16v12"/></svg>مرسال</a><nav aria-label="أقسام الصفحة"><a href="#voyage">الرحلة</a><a href="#services">خدماتنا</a><a href="#quote">اطلب سعر</a></nav></header>
+<main id="top">
+<section class="hero">
+  <img src="assets/img/ship.webp" alt="سفينة حاويات من فوق في عرض البحر" fetchpriority="high">
+  <div><h1>حاويتك فين دلوقتي؟</h1>
+  <form class="track" id="track"><label for="code">رقم الشحنة</label><div><input id="code" value="MRS-2041" dir="ltr" autocomplete="off" spellcheck="false"><button>ورّيني على الخريطة</button></div><p id="err" role="alert"></p></form></div>
+</section>
+
+<section id="voyage" class="voyage" aria-label="رحلة حاوية من شنغهاي للعاشر من رمضان">
+  <div class="stage">
+    <svg id="chart" preserveAspectRatio="xMidYMid slice" role="img" aria-label="خريطة بحرية لخط سير الشحنة من شنغهاي للعين السخنة"></svg>
+    <div class="log">
+      <p class="day">اليوم <b id="day">١</b></p>
+      <h2 id="place">شنغهاي</h2>
+      <p id="what"></p>
+      <dl><div><dt>اتقطع</dt><dd id="km"></dd></div><div><dt>حرارة الحاوية</dt><dd id="tmp"></dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <h2>أربع إيدين، شحنة واحدة</h2>
+  <p class="lead">الحاوية بتعدّي على أربع مراحل، وإنت بتكلم رقم واحد بس.</p>
+  <div class="hold">
+    <article style="--c:#c8452f"><h3>شحن بحري</h3><p>حاوية كاملة أو جزء من حاوية، من موانئ آسيا وأوروبا للعين السخنة ودمياط وبورسعيد.</p><img src="assets/img/deck.webp" alt="سطح سفينة مليان حاويات ملونة" loading="lazy"></article>
+    <article style="--c:#2f6f8f"><h3>تخليص جمركي</h3><p>الورق بيجهز والسفينة لسه في البحر، علشان الحاوية ما تباتش على الرصيف.</p><img src="assets/img/yard.webp" alt="ساحة حاويات من فوق" loading="lazy"></article>
+    <article style="--c:#d99a1c"><h3>نقل بري</h3><p>تريلات متابعة بالقمر الصناعي، ومعاد وصول بيتحدث كل ساعة على موبايلك.</p><img src="assets/img/road.webp" alt="تريلا على طريق صحراوي" loading="lazy"></article>
+    <article style="--c:#3e7d5a"><h3>تخزين</h3><p>مخزن في العاشر من رمضان، جرد يومي، وخروج البضاعة بطلب واحد.</p><img src="assets/img/warehouse.webp" alt="ممر في مخزن بين رفوف عالية" loading="lazy"></article>
+  </div>
+</section>
+
+<section id="quote" class="quote">
+  <div><h2>حاويتك هتكلف كام؟</h2><p>اختار المينا والحجم، وشوف رقم مبدئي على طول. الأرقام للعرض بس.</p></div>
+  <form id="calc">
+    <fieldset><legend>جاية منين</legend><label><input type="radio" name="p" value="1850,24" checked><span>شنغهاي</span></label><label><input type="radio" name="p" value="1420,17"><span>مومباي</span></label><label><input type="radio" name="p" value="1180,11"><span>روتردام</span></label><label><input type="radio" name="p" value="640,5"><span>مرسين</span></label></fieldset>
+    <fieldset><legend>حجم الحاوية</legend><label><input type="radio" name="s" value="1" checked><span>٢٠ قدم</span></label><label><input type="radio" name="s" value="1.7"><span>٤٠ قدم</span></label><label><input type="radio" name="s" value="1.95"><span>٤٠ قدم مبردة</span></label></fieldset>
+    <div class="box" aria-hidden="true"><i></i></div>
+    <p class="price" role="status"><b id="usd"></b><span id="eta"></span></p>
+  </form>
+</section>
+</main>
+<footer><p>مرسال شركة تخيلية، والموقع نموذج عرض: أرقام الشحن والأسعار والمواعيد مش حقيقية. الصور من Unsplash، والسواحل من Natural Earth. <a href="../credits.html">المصادر</a></p><a href="../">كل الأعمال</a></footer>
+<script src="../shared/js/gsap.min.js"></script><script src="../shared/js/ScrollTrigger.min.js"></script><script src="../shared/js/lenis.min.js"></script><script src="assets/chart.js"></script><script src="app.js"></script>
+</body></html>

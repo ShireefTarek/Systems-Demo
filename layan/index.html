@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ليان | عيادة جلدية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317464a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f6dcc7'/%3E%3C/svg%3E">
+<meta property="og:title" content="ليان | عيادة جلدية"><meta property="og:type" content="website"><meta property="og:image" content="https://shireeftarek.github.io/Systems-Demo/shared/shots/layan.jpg">
+<meta name="description" content="عيادة ليان للجلدية: نشوف بشرتك كويس قبل ما نقترح أي حاجة. نموذج عرض لعيادة تخيلية.">
+<meta name="theme-color" content="#dfeae8">
+<link rel="preload" as="image" href="assets/img/face.webp">
+<link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="mark" href="#top">ليان</a><nav aria-label="أقسام الصفحة"><a href="#depth">العلاجات</a><a href="#visit">أول زيارة</a><a href="#book">احجز</a></nav></header>
+<main id="top">
+<section class="hero">
+  <div class="photo"><canvas id="lens" aria-label="صورة بشرة وعليها عدسة مكبرة بتتحرك مع الماوس" role="img"></canvas><p class="find" id="find" aria-live="polite"></p></div>
+  <div class="copy"><h1>بنبص كويس قبل ما نتكلم</h1><p>ليان عيادة جلدية بتبدأ بالعدسة مش بالليزر. حرّك العدسة على البشرة وشوف إحنا بنقرا إيه.</p><a class="btn" href="#book">احجز أول كشف</a></div>
+</section>
+
+<section id="depth" class="depth" aria-labelledby="dh">
+  <div class="stage">
+    <div class="side"><h2 id="dh">كل علاج ليه عمق</h2>
+      <ol id="layers">
+        <li data-d=".06"><h3>على السطح</h3><p>تنضيف عميق وتقشير خفيف للطبقة القرنية. بترجع شغلك في نفس اليوم.</p></li>
+        <li data-d=".2"><h3>البشرة</h3><p>علاج التصبغات والكلف بخطة شهور، مع واقي شمس يومي. مفيش وعد بنتيجة من جلسة.</p></li>
+        <li data-d=".52"><h3>الأدمة</h3><p>ليزر وميكرونيدلنج لتحفيز الكولاجين وآثار الحبوب، والتعافي من ٣ لـ ٧ أيام.</p></li>
+        <li data-d=".86"><h3>تحت الجلد</h3><p>هنا بنحوّلك لجرّاح لو الحالة محتاجة. مش كل حاجة شغلتنا، وبنقولها.</p></li>
+      </ol></div>
+    <div class="cut"><svg id="skin" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="قطاع في طبقات الجلد"></svg></div>
+  </div>
+</section>
+
+<section id="visit" class="visit">
+  <img src="assets/img/jar.webp" alt="إيد ماسكة برطمان جل أزرق شفاف" loading="lazy">
+  <div><h2>أول زيارة، أربعين دقيقة</h2>
+  <p>عشر دقايق أسئلة، وعشرين دقيقة بالعدسة والضوء المستقطب، وعشرة نكتب فيهم الخطة سوا. لو بشرتك مش محتاجة حاجة هنقولك كده وتمشي.</p>
+  <p class="price">الكشف <b>٦٠٠ جنيه</b>، ومتابعة أول شهر من ضمنه.</p></div>
+</section>
+
+<section id="book" class="book">
+  <div class="glass" aria-hidden="true"><img src="assets/img/gel.webp" alt="" loading="lazy"></div>
+  <form id="form"><h2>احجز معادك</h2>
+    <fieldset><legend>اليوم</legend><div id="days" class="pick"></div></fieldset>
+    <fieldset><legend>الساعة</legend><div id="hours" class="pick"></div></fieldset>
+    <button class="btn">ثبّت المعاد</button><p id="done" role="status"></p></form>
+</section>
+</main>
+<footer><p>ليان عيادة تخيلية، والموقع نموذج عرض: مفيش حجز بيتبعت، والكلام الطبي هنا للعرض ومش بديل عن دكتور. صاحبة الصورة مش مريضة عندنا، والصور من Unsplash. <a href="../credits.html">المصادر</a></p><a href="../">كل الأعمال</a></footer>
+<script src="../shared/js/gsap.min.js"></script><script src="../shared/js/ScrollTrigger.min.js"></script><script src="../shared/js/lenis.min.js"></script><script src="app.js"></script>
+</body></html>
