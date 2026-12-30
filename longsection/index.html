@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Longsection | Aluminium extrusions, made in Oman for export</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2321124d'/%3E%3Cpath d='M7 7h7v3h-3v3l5 5 5-5v-3h-3V7h7v7h-3v-2l-4 4 4 4v-2h3v7h-7v-3h3v-1l-5-5-5 5v1h3v3H7v-7h3v2l4-4-4-4v2H7z' fill='%23ffc933'/%3E%3C/svg%3E">
+<meta property="og:title" content="Longsection | Aluminium extrusions, made in Oman for export"><meta property="og:type" content="website"><meta property="og:image" content="https://shireeftarek.github.io/Systems-Demo/shared/shots/longsection.jpg">
+<meta name="description" content="Draw a section, watch the press run it, and see what a container of it costs at your port. Custom aluminium extrusions from Sohar, Oman.">
+<meta name="theme-color" content="#dfe6e7">
+<link rel="modulepreload" href="../shared/js/three.plus.min.js"><link rel="preload" href="../shared/fonts/anek-la.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="../shared/preload.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- loader --><div id="pre" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><style>#pre{background:#dfe6e7;color:#21124d;transition:opacity .5s .5s;font-family:'Anek Latin',sans-serif}#pre.go{opacity:0}#pre .log{position:absolute;left:0;top:50%;height:min(26svh,15rem);width:100%;transform:translateY(-50%)}#pre .log i{position:absolute;inset:0 26vw 0 0;border-radius:0 min(4svh,2.4rem) min(4svh,2.4rem) 0;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0) 26%,rgba(20,8,50,.3)),var(--c,#200a5a);transition:transform .7s cubic-bezier(.6,0,.2,1)}#pre.go .log i{transform:translateX(130vw)}#pre .log b{position:absolute;right:calc(26vw + .3em);top:50%;transform:translateY(-46%);color:var(--k,#fff);font:800 min(17svh,13vw)/1 'Anek Latin';font-stretch:125%;font-variant-numeric:tabular-nums;transition:opacity .2s}#pre.go b{opacity:0}#pre p{font-weight:600}</style>
+<div class="log" aria-hidden="true"><i></i><b>31°</b></div><p>Heating the billet <span data-p>0%</span></p><button type="button" hidden>Go in without waiting</button></div><noscript><style>#pre{display:none}</style></noscript>
+<script>(()=>{const e=document.getElementById('pre'),b=e.querySelector('b'),S=[[32,10,90],[92,14,150],[196,20,124],[246,92,36],[255,190,44]];PRE={files:[],extra:2,out:1100,draw(p){const k=p*4,i=Math.min(3,k|0),f=k-i,c=S[i].map((v,j)=>v+(S[i+1][j]-v)*f|0);e.style.setProperty('--c','rgb('+c+')');e.style.setProperty('--k',p>.8?'#21124d':'#fff');b.textContent=Math.round(31+449*p)+'°'}}})()</script><script src="../shared/js/preload.js"></script><!-- /loader -->
+
+<canvas id="line" aria-hidden="true"></canvas><svg id="flat" viewBox="0 0 1 1" aria-hidden="true"><path class="sec"/></svg>
+<header><a href="#draw" class="word">Longsection</a><a href="#quote" class="mine"><svg viewBox="0 0 1 1" aria-hidden="true"><path class="sec"/></svg><span><b class="kg"></b> kg a metre</span></a></header>
+
+<main>
+<section id="draw"><div class="say"><h1>If you can draw the end, we can make the rest.</h1><p>Longsection extrudes aluminium in Sohar, Oman, and ships it to factories in 31 countries. Draw an end below and the press will run it.</p></div>
+  <form class="desk" id="desk" autocomplete="off"><div class="pad" id="pad" role="img" aria-label="Your section"><svg><defs><pattern id="g1" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#21124d" stroke-opacity=".17" stroke-width=".9" vector-effect="non-scaling-stroke"/></pattern></defs><rect x="-300" y="-300" width="600" height="600" fill="url(#g1)"/><path class="sec" id="shape"/><g id="ink"></g></svg><span class="tip">Draw here</span></div>
+    <div class="opts"><fieldset><legend>Or start from one of ours</legend><div id="pre-sets"></div></fieldset>
+      <div class="row"><label class="ini">Your initial<input id="ini" maxlength="1" placeholder="K" autocapitalize="characters"></label><label class="thk">Wall <output id="tko">4 mm</output><input type="range" id="tk" min="2" max="12" step="1" value="4"></label></div>
+      <p class="read" id="read" aria-live="polite"></p></div></form>
+</section>
+
+<section id="press"><div class="say"><h2>It leaves the die at 520&nbsp;°C and looks stone cold.</h2><p>Aluminium never glows, so nobody on our floor trusts their eyes. We watch the line through thermal cameras. <span class="m">Move your mouse along the metal.</span><span class="t">Drag the lens along the metal.</span></p></div></section>
+
+<section id="cool"><div class="say"><h2>Eleven seconds to cool, or it stays soft.</h2><p>Mist and fans take it below 200&nbsp;°C quickly enough to lock the strength in. Every length is logged, and the log ships with the metal.</p></div></section>
+
+<section id="pull"><div class="say"><h2>Then we pull it half a percent longer.</h2><p>Everything comes off a press slightly bent. One pull takes the bow out.</p><button type="button" id="tug">Hold to pull</button><p class="bow">Bow over 6 metres: <output id="bow">9.4 mm</output></p></div></section>
+
+<section id="cut"><div class="say"><h2>Cut to your length, not ours.</h2><label class="big"><output id="lno">6.0 m</output><input type="range" id="ln" min="0.5" max="12" step="0.1" value="6" aria-label="Length"></label><p id="lnt"></p></div></section>
+
+<section id="colour"><div class="say"><h2>Leave it bare, or give it a skin.</h2><fieldset><legend class="sr">Finish</legend><div id="fins"></div></fieldset><p id="fint" aria-live="polite"></p></div></section>
+
+<section id="facts"><h2>What your engineer will ask</h2>
+  <dl><div><dt>Presses</dt><dd>18, 25 and 40 MN</dd></div><div><dt>Alloys</dt><dd>6060, 6063, 6005A, 6082</dd></div><div><dt>Largest section</dt><dd>320 mm across</dd></div><div><dt>Thinnest wall</dt><dd>1.2 mm</dd></div><div><dt>Weight</dt><dd>0.15 to 18 kg a metre</dd></div><div><dt>Tolerances</dt><dd>EN 755-9, or EN 12020-2 if you ask</dd></div><div><dt>Paperwork</dt><dd>3.1 mill certificate in every bundle</dd></div><div><dt>Smallest order</dt><dd>500 kg of one section</dd></div><div><dt>New die</dt><dd>Nine working days, then samples by air</dd></div></dl>
+  <p>Bring us a drawing, a broken part or a photo with a ruler in it. The die is yours: we store it, polish it and never run it for anyone else.</p></section>
+
+<section id="box"><div class="say"><h2><output id="many"></output> in one container</h2><p id="full"></p></div></section>
+
+<section id="quote"><form id="ask" novalidate><h2>Where is it going?</h2>
+  <fieldset><legend>Port</legend><div id="ports"></div></fieldset>
+  <label class="big">How much<output id="tno"></output><input type="range" id="tn" min="1" max="200" value="26"></label>
+  <div class="sum"><svg viewBox="0 0 1 1" aria-hidden="true"><path class="sec"/></svg><p id="sum"></p><p class="usd"><output id="usd"></output><small>estimate, delivered to the port</small></p></div>
+  <div class="two"><label>Work email<input type="email" id="em" autocomplete="email" required></label><label>Company<input id="co" autocomplete="organization" required></label><button type="submit">Get a firm price</button></div><p id="msg" role="status"></p></form>
+  <address>Longsection, Sohar Freezone, Oman<br><a href="mailto:sections@longsection.example">sections@longsection.example</a></address></section>
+</main>
+<nav id="strip" aria-label="Along the line"><a href="#draw">Draw</a><a href="#press">Press</a><a href="#cool">Cool</a><a href="#pull">Stretch</a><a href="#cut">Cut</a><a href="#colour">Finish</a><a href="#facts">Facts</a><a href="#box">Load</a><a href="#quote">Quote</a><i aria-hidden="true"><svg viewBox="0 0 1 1"><path class="sec"/></svg></i></nav>
+<script type="module" src="app.js"></script>
+</body></html>
