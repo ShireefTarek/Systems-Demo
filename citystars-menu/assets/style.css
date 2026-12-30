@@ -205,3 +205,4 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy)}
 .check input{width:24px;height:24px;accent-color:var(--navy)}
 .back{display:inline-block}
 @media (max-width:560px){.two,.lev{grid-template-columns:1fr}.lev{padding:14px}.edit label{font-size:.96rem}.three{gap:8px}.three input{padding-inline:8px!important}}
+@media (min-width:2860px) and (min-height:1600px){html{font-size:min(calc(31% + .75vw),240%)}.paper{padding:4rem 4.2rem 3rem}.logo{width:11rem}}

@@ -55,3 +55,4 @@ main{position:relative;z-index:1}section{position:relative}
 @media(prefers-reduced-motion:reduce){*,*:before{transition-duration:.01s!important}}
 /* no 3D: the pieces are still there, flat */
 .flat .peg{display:grid;font-style:normal;place-items:center;height:auto!important;aspect-ratio:1;font-weight:600;font-size:clamp(1rem,2vw,2.4rem);color:var(--ink)}.flat .peg:before{content:attr(data-t)}.flat .peg[data-c=coral]{background:var(--coral)}.flat .peg[data-c=white]{background:#fbfaf5}.flat .peg[data-c=sky]{background:#9ed6ff}.flat .peg[data-c=ink]{background:var(--ink);color:#fff}.flat .gone .peg,.flat .fell{visibility:hidden}.flat .art .peg{max-height:none}
+@media(max-height:500px){#rail{position:absolute}}

@@ -118,3 +118,4 @@ canvas#gl2{z-index:-2}
 @media(max-width:480px){#book form{gap:18px;grid-template-columns:minmax(0,1fr);justify-content:stretch}.plate{width:100%}.switch{width:112px;justify-self:center;margin-top:6px}nav{padding-inline:10px}nav div a{font-size:.95rem;padding-inline:.8em;white-space:nowrap}nav div a:first-child{display:none}.plan text{font-size:36px}.plan .d{font-size:34px}}
 @media(max-height:480px){h1{top:70px;font-size:2.4rem}#chips button,#chips label{height:78px}#deck{gap:4px 14px}#tabs button{min-height:44px}.note{bottom:92px}.note p{font-size:.92rem;padding:.5em 1em .6em}#book{padding-top:76px}#pre .r{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01s!important;transition-duration:.01s!important;transition-delay:0s!important}}
+@media(max-height:480px){body>nav,header nav,nav{position:absolute}}
