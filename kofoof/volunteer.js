@@ -1,0 +1,4 @@
+const f = $('#vf'); f.onsubmit = e => {
+  e.preventDefault(); const nm = f.n.value.trim(), c = f.v.value; if (!check(f, $('.err', f), [[!c, ['اختار حاجة من الأربعة الأول.', 'Choose one of the four first.']], [nm.length < 2, ['اكتب اسمك.', 'Please write your name.'], f.n], [!phoneOk(f.t.value), ['راجع رقم الموبايل، فيه رقم ناقص أو زيادة.', 'Check the mobile number, a digit is missing or extra.'], f.t]])) return;
+  const b = $(`[value=${c}]+span b`, f).innerHTML, o = $('#ok'); f.hidden = true; $('.vf h2').hidden = true; o.hidden = false; o.innerHTML = `<div class="thx"><h2>${L('أهلًا بيك يا <i class="who"></i>', 'Welcome, <i class="who"></i>')}</h2><p>${b}. ${L('هنكلمك في خلال يومين نتفق على أول ميعاد.', 'We will call within two days to agree on your first date.')}</p></div>`; $$('.who', o).forEach(i => i.textContent = nm.split(/\s+/)[0]); o.focus({ preventScroll: true }); o.scrollIntoView({ block: 'center' });
+};
