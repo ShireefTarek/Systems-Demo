@@ -1,0 +1,38 @@
+// face = what the stamp costs, which is what the trip costs
+export const TRIPS = [
+  { id: 'egypt', n: 'Egypt', gbp: 2180, days: 9, route: 'Cairo to Aswan', post: 'Luxor', at: '82%', alt: 'Camels crossing the sand in front of the pyramids at Giza',
+    note: 'Slept on deck last night. The captain says the stars are better without a moon, and he is right. Home on Sunday, probably.',
+    legs: [['Days 1 to 3', 'Cairo', 'Giza before the coaches arrive. Then the old city on foot with Nadia, who grew up in it.'], ['Days 4 and 5', 'Luxor', 'The sleeper train south. Karnak at opening time, and the Valley of the Kings by bicycle.'], ['Days 6 to 8', 'The Nile', 'Three days upriver under sail, on a boat with six cabins. Supper is on a sandbank.'], ['Day 9', 'Aswan', 'Philae by motorboat, a long lunch on Elephantine Island, and the flight home.']],
+    go: [['20 February', 3], ['20 March', 7], ['16 October', 12]] },
+  { id: 'japan', n: 'Japan', gbp: 3450, days: 12, route: 'Tokyo to Kyoto', post: 'Kyoto', alt: 'A farming village in a green valley in Japan',
+    note: 'Walked over the pass to Tsumago today. Eleven miles, two bears on signs, none in person. My feet are in a wooden bath.',
+    legs: [['Days 1 to 3', 'Tokyo', 'Small bars, one very early fish market, and time to be useless with jet lag.'], ['Days 4 to 6', 'Kiso Valley', 'Two days on the old post road, village to village. Your bag goes ahead by van.'], ['Days 7 and 8', 'Kanazawa', 'The garden before breakfast, and an afternoon with a man who beats gold leaf.'], ['Days 9 to 12', 'Kyoto', 'Four nights in one wooden house, so you can stop packing and start wandering.']],
+    go: [['10 April', 2], ['15 May', 9], ['23 October', 8]] },
+  { id: 'faroe', n: 'Faroe Islands', gbp: 2390, days: 6, route: 'Tórshavn to Gjógv', post: 'Tórshavn', alt: 'A waterfall dropping off a cliff into the sea at Gásadalur',
+    note: 'Four seasons before lunch. A sheep has eaten my map, so we are following the sheep.',
+    legs: [['Day 1', 'Tórshavn', 'Turf roofs, a harbour the size of a car park, and soup.'], ['Days 2 and 3', 'Vágar', 'The postman’s old path over the hill to Gásadalur, and the waterfall at the end of it.'], ['Days 4 and 5', 'Gjógv', 'Two nights in a village with one road. Supper is in Anna’s kitchen.'], ['Day 6', 'Home', 'One last swim for the brave, then the afternoon flight.']],
+    go: [['29 May', 5], ['26 June', 1], ['14 August', 10]] },
+  { id: 'peru', n: 'Peru', gbp: 2960, days: 13, route: 'Lima to Machu Picchu', post: 'Cusco', alt: 'Machu Picchu with cloud lifting off the mountains',
+    note: 'The alpaca in the picture is called Domingo. He walked with us for an hour and then remembered somewhere else to be.',
+    legs: [['Days 1 and 2', 'Lima', 'Lunch, mostly. Lima does it better than anywhere.'], ['Days 3 to 6', 'Sacred Valley', 'Low and slow, so your lungs catch up. Salt pans, markets and short walks.'], ['Days 7 to 10', 'The Lares trail', 'Three days over the high passes with Quechua guides and no crowds.'], ['Days 11 to 13', 'Machu Picchu', 'First bus up. Then two easy days in Cusco before home.']],
+    go: [['1 May', 6], ['12 June', 4], ['4 September', 11]] },
+  { id: 'georgia', n: 'Georgia', gbp: 1690, days: 10, route: 'Tbilisi to Ushguli', post: 'Stepantsminda', alt: 'The village of Ushguli below snow-covered mountains',
+    note: 'We were asked in for tea at noon. It is now dark. There have been nine toasts, one of them to your health.',
+    legs: [['Days 1 and 2', 'Tbilisi', 'Sulphur baths, crooked balconies, and dinner that does not end.'], ['Days 3 to 5', 'Kazbegi', 'The military road north, then up on foot to the church on the hill.'], ['Days 6 to 9', 'Svaneti', 'Stone towers and four days of walking, finishing in Ushguli.'], ['Day 10', 'Home', 'The small plane back to Tbilisi, if the weather lets it. If not, the van.']],
+    go: [['5 June', 8], ['3 July', 3], ['11 September', 9]] },
+  { id: 'portugal', n: 'Portugal', gbp: 1480, days: 8, route: 'Lisbon to the Douro', post: 'Lisbon', alt: 'Terraced vineyards above the river Douro',
+    note: 'Took the wrong tram and found the right lunch. Staying on it tomorrow to see what else it knows.',
+    legs: [['Days 1 to 3', 'Lisbon', 'Hills, tiles and trams. Tomás cooks sardines on his roof on the second night.'], ['Day 4', 'Coimbra', 'A slow train north, and a library that keeps bats to eat the bookworms.'], ['Days 5 to 7', 'The Douro', 'Three nights on a working vineyard. In September you can help tread the grapes.'], ['Day 8', 'Porto', 'Downriver by train, one last glass, home.']],
+    go: [['24 April', 4], ['22 May', 10], ['18 September', 2]] },
+  { id: 'lanka', n: 'Sri Lanka', gbp: 2240, days: 11, route: 'Kandy to Galle', post: 'Ella', alt: 'Mist over a hillside of tea',
+    note: 'Seven hours on the blue train with my legs out of the door. Nobody minds. A boy sold me the best samosa of my life.',
+    legs: [['Days 1 to 3', 'Kandy', 'The lake, the drummers, and a cooking lesson that is really just lunch.'], ['Days 4 to 7', 'Hill country', 'The slow train to Ella, sitting in the doorway. Two nights in a tea planter’s house.'], ['Days 8 and 9', 'Yala', 'Two early mornings looking for leopards. We usually find them. Not always.'], ['Days 10 and 11', 'Galle', 'The old fort, warm sea, and nothing in the diary.']],
+    go: [['6 February', 2], ['6 March', 6], ['27 November', 12]] },
+  { id: 'zanzibar', n: 'Zanzibar', gbp: 2070, days: 8, route: 'Stone Town to Matemwe', post: 'Stone Town', alt: 'Wooden outrigger boats pulled up on a white beach',
+    note: 'The boat has a word painted on the sail, and it is Promise. We went a long way out before anyone mentioned the wind.',
+    legs: [['Days 1 to 3', 'Stone Town', 'Carved doors, coffee on the steps, and the night market.'], ['Day 4', 'The spice farms', 'Clove, vanilla, nutmeg, straight off the tree with Mzee Haji.'], ['Days 5 to 7', 'Matemwe', 'A village on the reef. Out with the fishermen at dawn, or not. Your choice.'], ['Day 8', 'Home', 'A last swim, then the evening flight.']],
+    go: [['13 February', 1], ['19 June', 9], ['18 September', 7]] },
+];
+const W = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen'];
+export const word = n => W[n] || String(n);
+export const pounds = n => '£' + n.toLocaleString('en-GB');
