@@ -1,5 +1,7 @@
 /* type grows with very wide screens, and still follows the reader's own browser size */
 picture{display:contents}html{font-size:clamp(100%,calc(31% + .75vw),165%)}
+/* 4K televisions and monitors: keep growing with the glass, as long as there is height for it */
+@media(min-width:2860px) and (min-height:1600px){html{font-size:min(calc(31% + .75vw),240%)}}
 html.pre-on{overflow:hidden}
 #pre{position:fixed;inset:0;z-index:99;overflow:hidden;text-align:center;animation:pre-out 0s 60s forwards}
 #pre p{position:absolute;inset-inline:0;bottom:5svh;z-index:5;margin:0;font-size:1.15rem;line-height:1.6;max-width:none}

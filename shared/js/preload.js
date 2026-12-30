@@ -8,7 +8,8 @@
   const tick = () => { done++; moved = performance.now() }, target = () => (1 - x) * done / total + x * own;
   o.report = f => { own = f; moved = performance.now() };
   for (const t of ['wheel', 'touchmove']) el.addEventListener(t, e => { e.preventDefault(); e.stopPropagation() }, { passive: false });
-  const file = u => { const i = new Image(); i.src = u; return i };
+  /* scripts are fetched as scripts, so the copy the page is already loading is shared instead of downloaded twice */
+  const file = u => { if (/\.js$/.test(u)) return { decode: () => fetch(u).then(r => r.arrayBuffer()) }; const i = new Image(); i.src = u; return i };
   const loaded = new Promise(r => addEventListener('load', r, { once: true }));
   document.addEventListener('DOMContentLoaded', () => {
     for (const k of document.body.children) if (k !== el) k.inert = true;

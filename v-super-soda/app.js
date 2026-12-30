@@ -8,15 +8,15 @@ const once = src => { const i = new Image(); i.src = src; return i.decode().then
 
 /* every canvas shows the nearest loaded frame, cut out by the shared mask */
 let mask;
-function view(canvas) {
-  canvas.width = W; canvas.height = H;
+function view(canvas, k = 1) {
+  const w = Math.round(W * k), h = Math.round(H * k); canvas.width = w; canvas.height = h;
   const c = canvas.getContext('2d'); let last = -1;
   const v = { at: 0, draw(force) {
     const want = ((Math.round(v.at) % N) + N) % N; let n = -1;
     for (let d = 0; d <= N / 2; d++) { if (frames[(want + d) % N]) { n = (want + d) % N; break } if (frames[(want - d + N) % N]) { n = (want - d + N) % N; break } }
     if (n < 0 || !mask || (n === last && !force)) return; last = n;
-    c.globalCompositeOperation = 'copy'; c.drawImage(frames[n], 0, 0, W, H);
-    c.globalCompositeOperation = 'destination-in'; c.drawImage(mask, 0, 0, W, H);
+    c.globalCompositeOperation = 'copy'; c.drawImage(frames[n], 0, 0, w, h);
+    c.globalCompositeOperation = 'destination-in'; c.drawImage(mask, 0, 0, w, h);
   } };
   views.push(v); return v;
 }
@@ -26,18 +26,19 @@ const hero = view(document.getElementById('can')), cold = view(document.getEleme
 const row = document.querySelector('.row');
 for (let i = 0; i < 6; i++) {
   const c = document.createElement('canvas'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', `الكان من زاوية ${ar(i * 60)} درجة`); row.append(c);
-  const v = view(c); v.at = i * 20;
-  if (!calm) c.addEventListener('pointerenter', () => gsap.isTweening(v) || gsap.to(v, { at: v.at + N, duration: 1.6, ease: 'power2.inOut', onUpdate: () => v.draw() }));
+  const v = view(c, .6); v.at = i * 20;
+  if (!calm) for (const e of ['pointerenter', 'click']) c.addEventListener(e, () => gsap.isTweening(v) || gsap.to(v, { at: v.at + N, duration: 1.6, ease: 'power2.inOut', onUpdate: () => v.draw() }));
 }
 
-/* every fourth frame opens the page as a full smooth turn, the rest fill in between while it is used */
+/* every fourth frame opens the page as a full turn; the rest wait until it is open, so they never hold the loader back */
 (async () => {
   mask = await img('assets/spin/mask.webp');
   const order = []; for (const s of [20, 4, 2, 1]) for (let i = 0; i < N; i += s) if (!order.includes(i)) order.push(i);
   let done = 0, q = 0;
-  const worker = async () => { while (q < N) { const i = order[q++]; try { frames[i] = await img(base + String(i).padStart(3, '0') + '.webp') } catch { } done++;
+  const line = navigator.connection || {}, last = line.saveData || /2g/.test(line.effectiveType) ? N / 2 : N, opened = document.readyState === 'complete' ? 0 : new Promise(r => addEventListener('load', r, { once: true }));
+  const worker = async () => { while (q < last) { const i = order[q++]; if (q > READY) await opened; try { frames[i] = await img(base + String(i).padStart(3, '0') + '.webp') } catch { } done++;
     load.textContent = done < READY ? `بنجهز اللفة ${ar(Math.round(done / READY * 100))}٪` : 'اسحب الكان يمين أو شمال';
-    if (done === 1 || done % 10 === 0 || done === N) views.forEach(v => v.draw(true)); window.PRE?.report(Math.min(1, done / READY)); } };
+    if (done === 1 || done % 10 === 0 || done === last) views.forEach(v => v.draw(true)); window.PRE?.report(Math.min(1, done / READY)); } };
   await Promise.all(Array.from({ length: 8 }, worker));
 })();
 

@@ -7,8 +7,8 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 header{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:baseline;padding:clamp(18px,3.4vh,44px) var(--m)}
-.word{font-weight:600;font-size:1.35rem;text-decoration:none;letter-spacing:-.01em}
-nav{display:flex;gap:clamp(18px,2.6vw,56px)}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.word{padding-block:.5rem;font-weight:600;font-size:1.35rem;text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;gap:clamp(18px,2.6vw,56px)}nav a{text-decoration:none;padding-block:.6rem}@media(hover:hover){nav a:hover{text-decoration:underline}}
 
 #story{height:620svh}
 .stage{position:sticky;top:0;height:100svh;min-height:420px;overflow:hidden}
@@ -20,8 +20,8 @@ nav{display:flex;gap:clamp(18px,2.6vw,56px)}nav a{text-decoration:none}nav a:hov
 #uses{min-height:100svh;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:2vw;padding:8svh var(--m);align-items:center}
 #uses h2{grid-area:2/1;font-size:clamp(1.5rem,2vw,3rem);letter-spacing:-.01em;line-height:1.2;align-self:end;margin-bottom:1rem}
 .words{grid-area:3/1;display:flex;flex-direction:column;align-items:flex-start}
-.words button{background:none;border:0;padding:0 0 .06em;font-size:clamp(2.6rem,min(7vw,13svh),10rem);line-height:1.06;color:#8a969d;cursor:pointer;text-align:left;transition:color .3s}
-.words button:hover,.words button[aria-pressed=true]{color:var(--ink)}
+.words button{background:none;border:0;padding:0 0 .06em;font-size:clamp(2.6rem,min(7vw,13svh),10rem);line-height:1.06;color:#6f7d85;cursor:pointer;text-align:left;transition:color .3s}
+.words button[aria-pressed=true]{color:var(--ink)}@media(hover:hover){.words button:hover{color:var(--ink)}}
 #say{grid-area:4/1;align-self:start;margin-top:1.4rem;max-width:24em;min-height:3em;text-wrap:balance}
 .pic{grid-area:1/2/5/3;position:relative;align-self:center;aspect-ratio:8/7;max-height:78svh;width:100%}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .5s}.pic img.on{opacity:1}
@@ -33,20 +33,20 @@ nav{display:flex;gap:clamp(18px,2.6vw,56px)}nav a{text-decoration:none}nav a:hov
 .say{position:absolute;left:var(--m);bottom:clamp(28px,8svh,110px);max-width:34vw}
 #draw h2{white-space:nowrap}#read{margin-top:1.1rem;max-width:22em;min-height:3em}
 .do{margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:.8rem 1.8rem;align-items:center}
-.do button,.mail button{background:var(--ink);color:#fff;border:0;padding:.75em 1.3em .65em;cursor:pointer;font-weight:500;line-height:1.3}.do button:hover,.mail button:hover{background:#2f434f}
+.do button,.mail button{background:var(--ink);color:#fff;border:0;padding:.75em 1.3em .65em;cursor:pointer;font-weight:500;line-height:1.3}@media(hover:hover){.do button:hover,.mail button:hover{background:#2f434f}}
 
 #facts{padding:26svh var(--m)}
 #facts p{font-size:clamp(1.65rem,3.3vw,5rem);line-height:1.28;letter-spacing:-.015em;max-width:24em}
 
 #quote{padding:10svh var(--m) 20svh}
 .ask{font-size:clamp(2rem,5vw,7.6rem);line-height:1.3;letter-spacing:-.02em;font-weight:500;max-width:18em}
-.ask select{appearance:none;background:none;border:0;border-bottom:2px solid;border-radius:0;padding:0;margin:0;letter-spacing:inherit;font-weight:inherit;line-height:1.12;cursor:pointer;max-width:100%;text-overflow:ellipsis}.ask select:hover{border-bottom-width:5px;margin-bottom:-3px}.ask option{font-size:1.1rem;letter-spacing:0}
+.ask select{appearance:none;background:none;border:0;border-bottom:2px solid;border-radius:0;padding:0;margin:0;letter-spacing:inherit;font-weight:inherit;line-height:1.34;cursor:pointer;max-width:100%;text-overflow:ellipsis}@media(hover:hover){.ask select:hover{border-bottom-width:5px;margin-bottom:-3px}}.ask option{font-size:1.1rem;letter-spacing:0}
 .sum{margin-top:9svh;font-size:1.35rem}.sum b{display:block;font-weight:500;font-size:clamp(3rem,7vw,10rem);line-height:1;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.sum span{display:block;margin-top:.8rem;max-width:32em;text-wrap:balance}
 .mail{margin-top:7svh;display:grid;grid-template-columns:minmax(0,22em) auto;gap:.4rem 1rem;justify-content:start}
 .mail label,#msg{grid-column:1/-1}.mail input{background:none;border:0;border-bottom:2px solid;border-radius:0;padding:.5em 0;min-width:0;outline-offset:6px}.mail input[aria-invalid=true]{border-color:#b3261e}#msg{min-height:1.6em;margin-top:.5rem;max-width:32em}
 
 footer{padding:0 0 clamp(24px,5svh,60px);overflow:hidden;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 3rem}
-footer img{display:block;width:88vw;height:auto;margin-bottom:9svh;transform:translateX(calc((var(--x,1) - 1)*100%))}footer p{padding-inline:var(--m)}footer img+p{flex:1 0 auto}
+footer img{display:block;width:88vw;height:auto;margin-bottom:9svh;transform:translateX(calc((var(--x,1) - 1)*100%))}footer p{padding-inline:var(--m)}footer a{display:inline-block;padding-block:.55rem}footer img+p{flex:1 0 auto}
 
 @media(max-aspect-ratio:1/1){
 h1,.s h2,#draw h2{font-size:min(12.5vw,9rem)}.ask{font-size:clamp(2rem,6.6vw,5rem)}

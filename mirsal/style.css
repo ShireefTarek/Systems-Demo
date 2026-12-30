@@ -5,14 +5,14 @@ body{font-family:Changa,sans-serif;color:var(--ink);background:var(--deep);line-
 h1,h2,h3{font-weight:700;line-height:1.2}a{color:inherit;text-underline-offset:6px}:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
 header{position:absolute;z-index:9;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,4vw,60px);color:#fff}
 .mark{display:flex;align-items:center;gap:12px;font-size:1.7rem;font-weight:800;text-decoration:none}.mark svg{width:52px;fill:none;stroke:currentColor;stroke-width:4;stroke-linejoin:round}
-nav{display:flex;gap:clamp(14px,2.4vw,36px);font-weight:500}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+nav{display:flex;gap:clamp(14px,2.4vw,36px);font-weight:500}nav a{text-decoration:none;padding-block:9px}@media(hover:hover){nav a:hover{text-decoration:underline}}
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;color:#fff;background:#0f4a80}
 .hero img{position:absolute;width:118%;max-width:none;height:142%;object-fit:cover;inset:-40% -9% auto;object-position:50% 50%;will-change:transform}
 .hero>div{position:absolute;inset:auto clamp(18px,4vw,60px) clamp(28px,7vh,72px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
 .hero h1{font-size:clamp(2.9rem,7.6vw,7.8rem);font-weight:800;line-height:1.05;text-shadow:0 2px 30px rgba(4,30,60,.35)}
 .track label{font-weight:500}.track div{display:flex;background:#fff;padding:6px;color:var(--ink)}
 .track input{font:600 1.25rem Changa;width:9.5em;border:0;padding:10px 14px;background:none;color:inherit;letter-spacing:.02em;min-width:0}
-button{font:700 1.05rem Changa;background:var(--mag);color:#fff;border:0;padding:12px 22px;cursor:pointer;min-height:48px}button:hover{background:#97105a}
+button{font:700 1.05rem Changa;background:var(--mag);color:#fff;border:0;padding:12px 22px;cursor:pointer;min-height:48px}@media(hover:hover){button:hover{background:#97105a}}
 #err{min-height:1.7em}
 .voyage{height:680vh}.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--deep)}
 #chart{position:absolute;inset:0;width:100%;height:100%;display:block;direction:ltr}
@@ -26,13 +26,14 @@ article{display:grid;grid-template-columns:15rem 1fr 26rem;align-items:center;ga
 article:nth-child(odd){margin-inline-end:clamp(0px,7vw,110px)}article:nth-child(even){margin-inline-start:clamp(0px,7vw,110px);margin-inline-end:0}
 article h3{font-size:2.2rem;text-shadow:0 2px 0 rgba(0,0,0,.25)}article p{font-size:1.1rem;max-width:44ch;text-shadow:0 1px 3px rgba(0,0,0,.45)}
 article img{width:calc(100% + 34px);margin-inline-end:-34px;height:100%;position:relative;object-fit:cover;min-height:128px;max-height:300px;align-self:stretch}
-article:hover{min-height:230px}
+@media(hover:hover){article:hover{min-height:230px}}
 .quote{display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;padding:clamp(80px,14vh,150px) clamp(18px,4vw,60px);background:var(--shoal);align-items:start}
 fieldset{border:0;padding:0;margin-bottom:22px}legend{font-weight:700;font-size:1.2rem;margin-bottom:8px}fieldset label{display:inline-block;margin:0 0 8px 8px}
 fieldset input{position:absolute;opacity:0}fieldset span{display:block;padding:10px 22px;border:2px solid var(--ink);cursor:pointer;font-weight:500;font-size:1.1rem}input:checked+span{background:var(--ink);color:#fff}input:focus-visible+span{outline:3px solid var(--mag);outline-offset:3px}
 .box{height:120px;margin:10px 0 18px;border-bottom:3px solid var(--ink);display:flex;align-items:flex-end}.box i{display:block;height:96px;width:46%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 8px,transparent 8px 22px),#c8452f;border:5px solid #8f2f1f;transition:width .6s cubic-bezier(.2,.9,.2,1),background-color .4s}
+#send{grid-column:2;margin-top:-2vh}#send label{display:block;margin-bottom:8px;font-size:1.1rem}#send div{border:2px solid var(--ink);max-width:32rem}#send input{flex:1}#send [aria-invalid=true]{box-shadow:inset 0 -4px var(--mag)}#sent{min-height:1.8em;margin-top:8px;font-weight:500}
 .price{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}.price b{font-size:clamp(3rem,6.5vw,6rem);line-height:1.1;font-weight:800;color:var(--mag);font-variant-numeric:tabular-nums}.price span{font-size:1.2rem}
 footer{background:var(--ink);color:#dbe8ee;padding:clamp(40px,8vh,90px) clamp(18px,4vw,64px) clamp(24px,4vh,44px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 60px}footer .fin{font:800 clamp(3.2rem,12vw,13rem)/1.2 Changa;color:#fff;text-decoration:none}footer nav{display:flex;flex-wrap:wrap;gap:8px 30px;font-weight:700;color:inherit;text-shadow:none}footer nav a{display:inline-block;padding-block:8px}
-@media(max-aspect-ratio:1/1){article,article:nth-child(n){grid-template-columns:1fr;margin-inline:0;padding:20px 20px 0;gap:8px}article img{width:calc(100% + 40px);margin:12px -20px 0;height:150px;position:static}.quote{grid-template-columns:1fr}.track,.track div{width:100%}.track input{flex:1}.track button{padding:12px 14px}.hero img{object-position:62% 50%}header nav a:first-child{display:none}.log{inset-block-start:auto;inset-block-end:14px;padding:14px 18px}#what{min-height:4.6em;font-size:.97rem}}
+@media(max-aspect-ratio:1/1){article,article:nth-child(n){grid-template-columns:1fr;margin-inline:0;padding:18px 20px 0;gap:6px}article h3{line-height:1.6}article img{width:calc(100% + 40px);margin:12px -20px 0;height:150px;position:static}.quote{grid-template-columns:1fr}#send{grid-column:1}.track,.track div{width:100%}.track input{flex:1}.track button{padding:12px 14px}.hero img{object-position:62% 50%}header nav a:first-child{display:none}.log{inset-block-start:auto;inset-block-end:14px;padding:14px 18px}#what{min-height:4.6em;font-size:.97rem}}
 @media(max-width:1250px) and (min-aspect-ratio:1/1){article{grid-template-columns:9.5rem minmax(0,1fr) 38%;gap:20px;padding-inline-start:22px}article h3{font-size:1.7rem}article p{font-size:1rem;line-height:1.6;padding-block:12px}}@media(max-width:350px){.track input{font-size:1rem;padding:8px}.track button{padding:10px;font-size:.95rem}.mark{font-size:1.35rem}.mark svg{width:40px}}
 @media(max-height:520px) and (min-aspect-ratio:1/1){.hero{min-height:0}.hero h1{font-size:2.8rem}.hero>div{bottom:8px;gap:10px 24px}#err{min-height:0}.log{inset-block-start:12px;width:17rem;padding:12px 18px}.log h2{font-size:1.5rem}#what{font-size:.92rem;line-height:1.55;min-height:3.1em}dl{gap:18px;padding-top:6px}dd{font-size:1.1rem}.day b{font-size:1.2em}}

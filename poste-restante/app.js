@@ -31,7 +31,7 @@ function tell(i) {
   const w = $('#wide'), u = `assets/${t.id}-w${sfx}.webp`; w.alt = t.alt; w.style.objectPosition = `${t.at || '50%'} 50%`; w.dataset.u = u; if (imgs[i]) { w.src = `assets/${t.id}.webp` } load(u).then(() => { if (w.dataset.u === u) w.src = u });
   const row = $('#other .row'); row.replaceChildren(...TRIPS.map((o, k) => { if (k === i) return ''; const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `${o.n}, ${o.days} days, ${pounds(o.gbp)}`); b.append(mini(k)); b.onclick = () => { tell(k); $('#trip').scrollIntoView() }; return b }).filter(Boolean)); row.scrollLeft = 0;
 }
-const minis = []; const mini = k => { if (!minis[k]) minis[k] = stamp(TRIPS[k], imgs[k], 300); return minis[k] };
+const minis = []; const mini = k => { if (!minis[k]) minis[k] = stamp(TRIPS[k], imgs[k], 300, matchMedia('(max-width:620px)').matches); return minis[k] };
 const date = () => TRIPS[at].go[+($('#dates :checked') || { value: 0 }).value];
 function count() { const max = date()[1]; people = Math.min(Math.max(people, 1), max); $('#ppl').textContent = people === 1 ? 'Just me' : word(people) + ' of us'; $('#hold .go').textContent = people === 1 ? 'Hold my place' : `Hold ${word(people).toLowerCase()} places`; const [a, b] = $$('.step button'); a.disabled = people <= 1; b.disabled = people >= max; a.style.opacity = a.disabled ? .3 : 1; b.style.opacity = b.disabled ? .3 : 1; const h = $('.held'); if (h) { h.remove(); $('#held').textContent = 'Holding is free for three days. You pay nothing until you say yes.' } }
 $('#dates').addEventListener('change', count); $$('.step button').forEach((b, i) => b.onclick = () => { people += i ? 1 : -1; count() });

@@ -6,6 +6,7 @@ def T(*a): r, e = a[0] if len(a) == 1 else a; return f'<span lang="ar">{r}</span
 n = lambda v: f'{v:,}'
 NAV = [('causes.html', ('القضايا','Causes')), ('money.html', ('الفلوس راحت فين','Where money goes')), ('zakat.html', ('حاسبة الزكاة','Zakat calculator')), ('volunteer.html', ('اتطوّع','Volunteer'))]
 GIVE = ('اتبرّع','Donate')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); from finish import finish
 def page(slug, title, main, js=(), pre=False, desc=None, dark=False):
     cur = lambda h: ' aria-current="page"' if h == slug + '.html' else ''; tt = [title[0] if slug == 'index' else title[0] + ' | كفوف', title[1] if slug == 'index' else title[1] + ' | Kofoof']
     load = '<div id="pre" role="progressbar" aria-label="تحميل"><i></i><b data-p></b></div><script>window.PRE={out:900,draw:(p,e)=>e.style.setProperty("--p",p)}</script><script src="../shared/js/preload.js"></script>' if pre else ''
@@ -21,7 +22,7 @@ def page(slug, title, main, js=(), pre=False, desc=None, dark=False):
 <main id="main">{main}</main>
 <footer class="foot"><div class="w"><p class="logo">{T('كفوف','Kofoof')}</p><p>{T('8 شارع الكافور، المعادي، القاهرة','8 El Kafour Street, Maadi, Cairo')}</p><p><a href="tel:{TELH}" dir="ltr">{TEL}</a></p><p><a href="mailto:{MAIL}" dir="ltr">{MAIL}</a></p></div></footer>
 <script>window.K={{need:{NEED},got:{GOT},homes:{HOMES},home:{HOME}}}</script><script src="base.js"></script>{''.join(f'<script src="{j}"></script>' for j in js)}</body></html>'''
-    open(OUT + slug + '.html', 'w').write(html)
+    open(OUT + slug + '.html', 'w').write(finish(html, OUT, 'kofoof', slug, tt[0]))
 
 picks = lambda name, vals, on: f'<div class="picks" role="radiogroup" aria-label="المبلغ">{"".join(f"""<label><input type="radio" name="{name}" value="{v}"{" checked" if v == on else ""}><span dir="ltr">{n(v)}</span></label>""" for v in vals)}</div>'
 page('index', ('كفوف، وصّل ميّه لبيت','Kofoof, bring water to a home'), f'''<section class="hero"><div class="pic" data-free><img src="assets/hands.webp" width="1200" height="1800" alt=""><canvas id="water" aria-hidden="true"></canvas></div>

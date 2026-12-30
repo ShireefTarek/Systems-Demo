@@ -8,6 +8,7 @@
   /* ---------- pictures: fetch each one once, keep it decoded ---------- */
   const got = new Map();
   const load = src => {
+    if (upright.matches && /^assets\/img\/[a-z]+\.webp/.test(src)) src = src.replace('.webp', '-m.webp');   // phones: the small copy
     if (!got.has(src)) got.set(src, new Promise(ok => { const i = new Image(); i.alt = ''; i.onload = () => (i.decode ? i.decode() : Promise.resolve()).then(() => ok(i), () => ok(i)); i.onerror = () => { got.delete(src); ok(null); }; i.src = src; }));
     return got.get(src);
   };

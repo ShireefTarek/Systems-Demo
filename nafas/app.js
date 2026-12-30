@@ -30,7 +30,7 @@ seen+=(h(v*R+fract(t))-.5)/300.;gl_FragColor=vec4(pow(max(seen,0.),vec3(1./2.2))
 
   /* ---------- depth follows the scroll ---------- */
   let H = 1, W = 1, mids = [], pos = 0, goal = 0, tx = .3, ty = .55, gx = .3, gy = .55, lastMove = -1e9, rise = 0, rising = null, cur = -1, shown = -1;
-  const measure = () => { W = innerWidth; H = innerHeight; const lh = cv.offsetHeight; cv.width = W * dpr; cv.height = lh * dpr; if (gl) gl.viewport(0, 0, cv.width, cv.height); mids = secs.map((s, i) => i ? s.offsetTop + Math.max(0, s.offsetHeight - H) / 2 : 0); read() };
+  let was = ''; const measure = () => { W = innerWidth; H = innerHeight; const lh = cv.offsetHeight, k = [W, lh, dpr].join(); if (k !== was) { was = k; cv.width = W * dpr; cv.height = lh * dpr; if (gl) gl.viewport(0, 0, cv.width, cv.height) } mids = secs.map((s, i) => i ? s.offsetTop + Math.max(0, s.offsetHeight - H) / 2 : 0); read() };
   const read = () => { if (rising) return; const y = scrollY; let i = 0; while (i < mids.length - 1 && y >= mids[i + 1]) i++; const a = mids[i], b = mids[i + 1] ?? a + 1; goal = i >= mids.length - 1 ? i : i + clamp((y - a) / (b - a), 0, 1) }; addEventListener('scroll', read, { passive: true });
   const hold = f => { const x = clamp((f - .24) / .52, 0, 1); return x * x * (3 - 2 * x) }, depth = p => { const i = Math.min(Math.floor(p), D.length - 1), f = p - i; return i >= D.length - 1 ? D[i] : mix(D[i], D[i + 1], hold(f)) };
   $('#gauge ol').innerHTML = names.map((n, i) => `<li style="top:${D[i] / 40 * 100}%"><button type="button" data-i="${i}" aria-label="${n}، ${ar(D[i])} متر">${n}</button></li>`).join(''); const ticks = $$('#gauge button'), num = $('#dep b'), dep = $('#dep'), word = $('#word'), bodies = secs.map(s => s.firstElementChild);

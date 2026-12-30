@@ -26,7 +26,7 @@ const ROOMS = [{ k: 'red', n: 'الأوضة الحمرا', t: 'سرير واحد
 let now = 0, booked = () => { };
 {
   const stage = $('#rooms .stage'); let C = null, T = [], shut = 0;
-  const words = () => { const r = ROOMS[now]; $('#r-n').textContent = r.n; $('#r-t').textContent = `${r.t} الليلة بـ ${ar(r.night)} جنيه.`; stage.style.setProperty('--img', `url(assets/${r.k}${PRE.sfx}.webp)`); booked(now) };
+  const words = () => { const r = ROOMS[now]; $('#r-n').textContent = r.n; $('#r-t').textContent = `${r.t} الليلة بـ ${ar(r.night)} جنيه.`; stage.style.setProperty('--img', `url(assets/${r.k}${PRE.sfx}.webp)`); booked(now) };
   const swap = () => { now = (now + 1) % ROOMS.length; words(); if (C) { C.show(T[now]); C.open = .93 } shut = 0 };
   const next = () => { if (!C) return swap(); shut = 1; C.open = 0 };
   try { C = hang(stage, $('#rooms .win'), { open: .93, k: 30, drop(v, moved) { if (moved > 40 && v < .6) next(); else C.open = .93 }, tick() { if (shut && C.open < .02 && !C.dragging) swap() } }); C.look(rgb('#d6dabd'), 1, 1); Promise.all(ROOMS.map(r => load(r.k))).then(i => { T = i.map((x, j) => C.tex(x, ROOMS[j].f)); C.show(T[now]) }) } catch { stage.style.setProperty('--o', .95) }

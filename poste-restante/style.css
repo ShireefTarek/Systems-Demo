@@ -6,7 +6,7 @@ h1,h2,h3{font-weight:800;line-height:1;letter-spacing:-.025em;text-wrap:balance}
 a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .go{display:inline-block;border:0;background:var(--ink);color:var(--paper);font-weight:700;text-decoration:none;padding:.95rem 1.9rem;line-height:1.2;-webkit-mask:radial-gradient(circle 4px at 0 50%,#0000 96%,#000) 0 50%/51% 12px repeat-y,radial-gradient(circle 4px at 100% 50%,#0000 96%,#000) 100% 50%/51% 12px repeat-y;mask:radial-gradient(circle 4px at 0 50%,#0000 96%,#000) 0 50%/51% 12px repeat-y,radial-gradient(circle 4px at 100% 50%,#0000 96%,#000) 100% 50%/51% 12px repeat-y}
-.go:hover{background:var(--blue)}
+@media(hover:hover){.go:hover{background:var(--blue)}}
 
 #stage{position:relative;height:100svh;min-height:20rem;background:var(--sky);overflow:hidden}
 #gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
@@ -18,7 +18,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
 .txt h1,.txt h2{font-size:clamp(2.9rem,5.6vw,6.4rem)}
 .txt p{margin-top:1.4rem;max-width:21em}.brand{position:absolute;z-index:3;left:var(--x);top:clamp(1.25rem,4.2svh,3rem);font-weight:800;font-size:1.25rem;letter-spacing:-.01em;line-height:1.2}
 #t1 .go{margin-top:2rem}#back{margin-top:1rem;border:0;background:none;padding:.6rem 0;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
-#back:hover{text-decoration-thickness:2px}
+@media(hover:hover){#back:hover{text-decoration-thickness:2px}}
 
 #card{position:absolute;z-index:1;background:var(--paper);box-shadow:0 1.6rem 2.6rem -1.2rem #17233f66,0 2px 5px #17233f26;display:grid;grid-template-columns:1.12fr 1fr;padding:5.2%;visibility:hidden}
 .note,#card address{font-family:"La Belle Aurore",cursive;font-style:normal;color:#24366b}
@@ -48,12 +48,12 @@ a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
 #dates label{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:1.05rem 0;cursor:pointer;background:radial-gradient(circle 2px at 50% 50%,#17233f 90%,#0000) 0 100%/11px 4px repeat-x;color:#17233f94;transition:color .2s}
 #dates b{font-size:clamp(1.7rem,3.1vw,3.5rem);font-weight:800;letter-spacing:-.025em;line-height:1.1}
 #dates input{position:absolute;opacity:0;pointer-events:none}
-#dates label:hover,#dates label:has(:checked){color:var(--ink)}#dates label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+#dates label:has(:checked){color:var(--ink)}@media(hover:hover){#dates label:hover{color:var(--ink)}}#dates label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
 #dates label:has(:checked) i::before{content:"";display:inline-block;width:.62em;height:.62em;border-radius:50%;background:var(--red);margin-right:.6em}
 #dates i{font-style:normal;white-space:nowrap}
 .who{position:relative;display:flex;flex-direction:column;align-items:flex-start}
 .step{display:flex;align-items:center;gap:.4rem;margin-left:-.7rem;margin-bottom:1.8rem}
-.step button{width:3rem;height:3rem;border:0;border-radius:50%;background:none;font-size:1.7rem;line-height:1}.step button:hover{background:var(--sky)}
+.step button{width:3rem;height:3rem;border:0;border-radius:50%;background:none;font-size:1.7rem;line-height:1}@media(hover:hover){.step button:hover{background:var(--sky)}}
 .step output{min-width:7.5em;text-align:center;font-weight:700;font-size:1.25rem}
 .who input{width:100%;border:0;border-bottom:2px solid var(--ink);background:none;padding:.6rem 0;font-size:1.25rem;border-radius:0;outline-offset:6px}
 .who input::placeholder{color:#17233f80}.who .go{margin-top:1.9rem}.who p{margin-top:1.1rem;max-width:27em}
@@ -62,11 +62,11 @@ a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
 #other h2{font-size:clamp(1.6rem,2.3vw,2.6rem)}
 .row{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(.8rem,1.8vw,2rem);margin-top:2rem}
 .row button{border:0;background:none;padding:0;filter:drop-shadow(0 2px 3px #17233f4d);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.row button:hover{transform:translateY(-6px) rotate(-2deg)}.row canvas{display:block;width:114%;margin:-7%}
+@media(hover:hover){.row button:hover{transform:translateY(-6px) rotate(-2deg)}}.row canvas{display:block;width:114%;margin:-7%}
 
 #how{--b:var(--paper);position:relative;background:var(--sky);padding:clamp(6rem,22svh,14rem) var(--x);display:grid;grid-template-columns:2.1fr 1fr;gap:3rem clamp(3rem,8vw,10rem);align-items:end}
 #how p:first-child{font-size:clamp(1.75rem,3.5vw,4.1rem);line-height:1.22;letter-spacing:-.02em;font-weight:500;text-wrap:pretty}
-#how a{display:inline-block;margin-top:.5rem;font-weight:800;font-size:1.6rem;text-decoration:none}#how a:hover{text-decoration:underline;text-underline-offset:.2em}
+#how a{display:inline-block;margin-top:.5rem;font-weight:800;font-size:1.6rem;text-decoration:none}@media(hover:hover){#how a:hover{text-decoration:underline;text-underline-offset:.2em}}
 footer{background:linear-gradient(115deg,var(--red) 0 25%,var(--paper) 0 50%,var(--blue) 0 75%,var(--paper) 0) 0 0/6.5rem 1.1rem repeat-x,var(--paper);padding:clamp(4rem,12svh,7rem) var(--x) clamp(2.5rem,7svh,4rem);display:flex;justify-content:space-between;gap:2rem 4rem;flex-wrap:wrap}
 footer p:first-child{max-width:25em;font-size:1.25rem;line-height:1.5}footer p:last-child{align-self:flex-end}
 

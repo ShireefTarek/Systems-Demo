@@ -16,7 +16,7 @@ svg.innerHTML = `<style>text{text-rendering:geometricPrecision}.p{font:700 13px 
 <use href="#halo" fill="none" stroke="#dcecf0" stroke-width="46" stroke-linejoin="round"/><use href="#halo" fill="none" stroke="#bfdce4" stroke-width="20" stroke-linejoin="round"/>
 <g stroke="#143049" stroke-width=".35" opacity=".45">${C.lat.map(([, y]) => `<path d="M-900 ${y}H2600"/>`).join('')}${C.lon.map(([, x]) => `<path d="M${x}-900V1800"/>`).join('')}</g>
 <g id="snd"></g><use href="#land" fill="#f0dfa8" stroke="#143049" stroke-width=".9"/>
-<g class="s" style="fill:#143049">${C.lon.map(([l, x]) => C.lat.filter((_, i) => i % 3 == 1).map(([, y]) => `<text x="${x + 2}" y="${y - 2}">${l}°E</text>`).join('')).join('')}</g>
+<g class="s" style="fill:#143049">${C.lon.map(([l, x]) => C.lat.filter(([, y], i) => i % 3 == 1 && Math.hypot(x - last[0], y - last[1]) > 70).map(([, y]) => `<text x="${x + 2}" y="${y - 2}">${l}°E</text>`).join('')).join('')}</g>
 <g transform="translate(610 690)" fill="none" stroke="#b8186f" stroke-width=".8"><circle r="58"/><circle r="40"/>${rose}<path d="M0-66L7 0 0 66-7 0z" fill="#fff"/><path d="M0-66L7 0H-7z" fill="#b8186f"/></g>
 <text class="sea" x="690" y="475">بحر العرب</text><text class="sea" x="900" y="600">خليج البنغال</text><text class="sea" x="1215" y="430" transform="rotate(-52 1215 430)">بحر الصين الجنوبي</text><text class="sea" x="176" y="330" transform="rotate(62 176 330)">البحر الأحمر</text>
 <path id="full" d="${curve(pts)}" fill="none" stroke="#b8186f" stroke-width="1.6" stroke-dasharray="7 5" opacity=".6"/><path id="done" d="${curve(pts)}" fill="none" stroke="#b8186f" stroke-width="3.4" stroke-linecap="round"/>
@@ -36,7 +36,7 @@ function sail() {
   const sea = Math.min(1, st.t / .9), land = Math.max(0, (st.t - .92) / .08), on = land > 0;
   const line = on ? road : path, L = on ? rl * Math.min(1, land) : len * sea, p = line.getPointAtLength(L), q = line.getPointAtLength(Math.min(on ? rl : len, L + 2)), r = line.getPointAtLength(Math.max(0, L - 2));
   path.style.strokeDashoffset = len * (1 - sea); road.style.strokeDashoffset = rl * (1 - Math.min(1, land));
-  const W = innerWidth, H = innerHeight, wide = W > H, z = gsap.utils.interpolate(gsap.utils.interpolate(420, 620, Math.sin(sea * Math.PI)), 190, land) * (wide ? 1 : .62), h = z * H / W;
+  const W = svg.clientWidth, H = svg.clientHeight, wide = W > H, z = gsap.utils.interpolate(gsap.utils.interpolate(420, 620, Math.sin(sea * Math.PI)), 190, land) * (wide ? 1 : .62), h = z * H / W;
   ship.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${Math.atan2(q.y - r.y, q.x - r.x) * 57.3}) scale(${z / (wide ? 560 : 300)})`);
   truck.style.display = on ? '' : 'none'; boat.style.display = on ? 'none' : ''; const ks = z / (wide ? 620 : 390); keep.forEach(g => g.setAttribute('transform', `translate(${g.dataset.x} ${g.dataset.y}) scale(${ks})`));
   svg.setAttribute('viewBox', `${p.x - z * (wide ? .36 : .5)} ${p.y - h * (wide ? .52 : .36)} ${z} ${h}`);
@@ -55,3 +55,5 @@ $('#track').addEventListener('submit', e => { e.preventDefault(); const v = $('#
 const form = $('#calc'), shown = { v: 0 }, box = $('.box i');
 const price = () => { const f = new FormData(form), [b, d] = f.get('p').split(','), s = +f.get('s'); gsap.to(shown, { v: b * s, duration: calm ? 0 : .7, ease: 'power3.out', overwrite: true, onUpdate: () => $('#usd').textContent = ar(Math.round(shown.v / 10) * 10) + ' دولار' }); $('#eta').textContent = `والوصول في حوالي ${ar(+d)} يوم`; box.style.width = s > 1 ? '92%' : '46%'; box.style.backgroundColor = s > 1.8 ? '#dfe7ea' : '#c8452f'; box.style.borderColor = s > 1.8 ? '#8ea2ac' : '#8f2f1f' };
 form.addEventListener('change', price); price();
+
+$('#send').addEventListener('submit', e => { e.preventDefault(); const p = $('#ph'), n = p.value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s-]/g, ''), ok = /^(\+?20|0)?1[0125]\d{8}$/.test(n); p.setAttribute('aria-invalid', !ok); if (!ok) { $('#sent').textContent = 'اكتب رقم موبايل مصري من ١١ رقم.'; p.focus(); return } $('#sent').textContent = `تمام. هنكلمك على ${n} ونثبّت ${$('#usd').textContent} للحاوية.` });

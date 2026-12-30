@@ -15,6 +15,7 @@ MARK = '<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 2h
 CALL = f'<a class="btn red" href="tel:{TEL_ER}">{T("اتصل بالطوارئ","Call emergency")} <bdi dir="ltr">{PHONE_ER}</bdi></a>'
 def spname(d): return T('الطوارئ', 'Emergency') if d['sp'] == 'er' else T(SP[d['sp']]['name'])
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); from finish import finish
 def page(name, title, desc, body, active='', js=(), pre=False):
     nav = ''.join(f'<a href="{k}.html"{" class=er" if k=="emergency" else ""}{" aria-current=page" if k==active else ""}>{T(a,e)}</a>' for k, a, e in NAV)
     loader = f'''<div id="pre" role="progressbar" aria-label="رُواء" aria-valuemin="0" aria-valuemax="100"><div class="pw">{MARK}<b>{T("رُواء","Rowaa")}</b><i><s></s></i><p>{T("الطوارئ","Emergency")} <a href="tel:{TEL_ER}"><bdi dir="ltr">{PHONE_ER}</bdi></a></p><span data-p></span><button hidden>{T("ادخل الآن","Open now")}</button></div></div>
@@ -46,12 +47,12 @@ def page(name, title, desc, body, active='', js=(), pre=False):
 <nav aria-label="footer">{nav}</nav>
 <address>{T("مستشفى رُواء<br>شارع الياسمين، التجمع الخامس<br>القاهرة الجديدة","Rowaa Hospital<br>Yasmin Street, Fifth Settlement<br>New Cairo")}<br><a href="mailto:{MAIL}">{MAIL}</a></address>
 </div></footer>
-<div class="dock"><a class="red" href="tel:{TEL_ER}">{T("اتصل بالطوارئ","Call emergency")}</a><a href="emergency.html#route">{T("الطريق","Directions")}</a><a href="booking.html">{T("احجز","Book")}</a></div>
+<nav class="dock" aria-label="اختصارات"><a class="red" href="tel:{TEL_ER}">{T("اتصل بالطوارئ","Call emergency")}</a><a href="emergency.html#route">{T("الطريق","Directions")}</a><a href="booking.html">{T("احجز","Book")}</a></nav>
 <script src="data.js" defer></script><script src="base.js" defer></script>{"".join(f'<script src="{j}" defer></script>' for j in js)}
 </body>
 </html>
 '''
-    open(os.path.join(OUT, name + '.html'), 'w').write(html)
+    open(os.path.join(OUT, name + '.html'), 'w').write(finish(html, OUT, 'rowaa', name, title[0]))
 
 def face(d, size='(max-width:700px) 45vw, 300px'):
     return f'<a class="face" href="dr-{d["id"]}.html"><img src="assets/dr-{d["id"]}.webp" width="640" height="800" alt="" loading="lazy"><b>{T(d["name"])}</b><span class="r">{T(d["role"])}</span></a>'
@@ -109,7 +110,7 @@ page('emergency', ('الطوارئ | مستشفى رُواء', 'Emergency | Rowa
 
 <section class="aid"><div class="w"><h2>{T("ماذا تفعل حتى تصل المساعدة","What to do until help arrives")}</h2>
 <div class="tabs" role="tablist">{''.join(f'<button role="tab" type="button" id="t-{a["id"]}" aria-controls="a-{a["id"]}" aria-selected="{"true" if i==0 else "false"}"{"" if i==0 else " tabindex=-1"}>{T(a["q"])}</button>' for i,a in enumerate(AID))}</div>
-{''.join(f'<ol class="steps" role="tabpanel" id="a-{a["id"]}" aria-labelledby="t-{a["id"]}"{"" if i==0 else " hidden"}>{li(a["s"])}</ol>' for i,a in enumerate(AID))}
+{''.join(f'<div role="tabpanel" id="a-{a["id"]}" aria-labelledby="t-{a["id"]}"{"" if i==0 else " hidden"}><ol class="steps">{li(a["s"])}</ol></div>' for i,a in enumerate(AID))}
 <p class="src">{T("بحسب إرشادات الإسعافات الأولية من هيئة الصحة البريطانية NHS والصليب الأحمر البريطاني. لا تغني عن الاتصال.","Based on first-aid advice from the NHS and the British Red Cross. It does not replace calling us.")}</p></div></section>
 
 <section class="w way" id="route"><div><h2>{T("الطريق إلى بوابة 2","The way to Gate 2")}</h2>

@@ -5,6 +5,16 @@ const ICON_WA = '<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fi
 
 function asset($p) { $f = __DIR__ . '/../' . $p; return $p . '?v=' . substr(md5((string) @filemtime($f) . @filesize($f)), 0, 6); }
 
+/** The small copy of a window picture that phones download, as srcset attributes. */
+function small($p) { $m = preg_replace('/\.webp$/', '-m.webp', $p); return $m !== $p && is_file(__DIR__ . '/../' . $m) ? ' srcset="' . h($m) . ' 620w,' . h($p) . ' 900w" sizes="(max-width:820px) 40vw,900px"' : ''; }
+
+/** The full address of this folder, for the picture WhatsApp shows with the link. */
+function here() {
+    if (PREVIEW) return 'https://shireeftarek.github.io/Systems-Demo/citystars-menu/';
+    $host = $_SERVER['HTTP_HOST'] ?? ''; if (!preg_match('/^[a-z0-9.-]+(:\d+)?$/i', $host)) return '';
+    return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https://' : 'http://') . $host . rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/') . '/';
+}
+
 /** The page around everything: the cabin wall, the window, and the sheet of paper the content is printed on. */
 function view_page($title, callable $body, $o = []) {
     $o += ['img' => asset('assets/img/haram.webp'), 'glow' => '#ffe3c4', 'admin' => false, 'desc' => '', 'class' => ''];
@@ -18,7 +28,11 @@ function view_page($title, callable $body, $o = []) {
 <meta property="og:title" content="<?= h($title) ?>">
 <meta property="og:description" content="<?= h($o['desc']) ?>">
 <meta property="og:locale" content="ar_EG">
-<?php endif; if ($o['admin'] || PREVIEW): ?><meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<?php if ($u = here()): ?><meta property="og:image" content="<?= h($u) ?>assets/img/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<?php endif; ?><?php endif; if ($o['admin'] || PREVIEW): ?><meta name="robots" content="noindex">
 <?php endif; ?>
 <meta name="theme-color" content="#111b4b">
 <link rel="icon" href="assets/img/icon.png">
@@ -31,7 +45,7 @@ function view_page($title, callable $body, $o = []) {
 <body class="<?= h($o['class']) ?>" style="--light:<?= h($o['glow']) ?>">
 <div class="cabin" aria-hidden="true">
   <div class="patch">
-    <div class="hole"><div class="view"><img src="<?= h($o['img']) ?>" alt="" width="900" height="1260"></div><p class="place"></p><div class="cloud"></div><div class="shade"></div></div>
+    <div class="hole"><div class="view"><img src="<?= h($o['img']) ?>"<?= small($o['img']) ?> alt="" width="900" height="1260"></div><p class="place"></p><div class="cloud"></div><div class="shade"></div></div>
     <div class="wall"></div><div class="glow"></div>
   </div>
 </div>

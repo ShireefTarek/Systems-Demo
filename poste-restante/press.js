@@ -17,14 +17,19 @@ export function ring(c, x, y, R, col, top, bottom, mid) {
   const arc = (s, a, flip) => { const f = R * .8, w = [...s].map(l => c.measureText(l).width + R * .035), t = w.reduce((m, v) => m + v, 0) / f; let g = -t / 2; [...s].forEach((l, i) => { const h = g + w[i] / f / 2; g += w[i] / f; c.save(); c.rotate(flip ? a - h : a + h); c.translate(0, flip ? f : -f); c.fillText(l, 0, 0); c.restore() }) };
   arc(top, 0, false); arc(bottom, 0, true); c.font = `700 ${R * .3}px Besley`; mid.forEach((m, i) => c.fillText(m, 0, (i - (mid.length - 1) / 2) * R * .34)); c.restore();
 }
-export function stamp(t, img, w) {
+// big: on a phone the stamps are small, so the name gets the whole line and the price is printed on the photo
+export function stamp(t, img, w, big) {
   const k = document.createElement('canvas'), P = Math.round(w * PAD), h = Math.round(w * RATIO); k.width = w + 2 * P; k.height = h + 2 * P; const c = k.getContext('2d');
   c.translate(P, P); c.fillStyle = paper; c.fillRect(0, 0, w, h);
   const b = w * .07, iw = w - 2 * b;
   if (t) {
     c.imageSmoothingQuality = 'high'; c.drawImage(img, b, b, iw, iw / img.naturalWidth * img.naturalHeight);
-    c.fillStyle = ink; c.textBaseline = 'alphabetic'; const y = h - w * .098, face = '£' + t.gbp.toLocaleString('en-GB'), long = t.n.length > 9; c.font = `500 ${w * (long ? .084 : .092)}px Besley`; c.textAlign = 'right'; c.fillText(face, w - b, y);
-    const max = iw - c.measureText(face).width - w * .055; let f = w * .098; c.textAlign = 'left'; c.font = `800 ${f}px Besley`; const m = c.measureText(t.n).width; if (m > max) c.font = `800 ${f * max / m}px Besley`; c.fillText(t.n, b, y);
+    c.fillStyle = ink; c.textBaseline = 'alphabetic'; const y = h - w * .098, face = '£' + t.gbp.toLocaleString('en-GB'), long = t.n.length > 9; c.font = `500 ${w * (long ? .084 : .092)}px Besley`; c.textAlign = 'right'; if (!big) c.fillText(face, w - b, y);
+    if (big) {
+      const line = b + iw / img.naturalWidth * img.naturalHeight; let f = w * .135; c.font = `800 ${f}px Besley`; const m = c.measureText(t.n).width; if (m > iw) c.font = `800 ${f * iw / m}px Besley`;
+      c.fillStyle = ink; c.textAlign = 'left'; c.fillText(t.n, b, h - w * .092); c.font = `800 ${w * .125}px Besley`; c.textAlign = 'right'; c.fillStyle = '#fff'; c.shadowColor = '#0b1530'; c.shadowBlur = w * .05; for (let i = 0; i < 3; i++) c.fillText(face, w - b * 1.6, line - w * .05); c.shadowBlur = 0;
+    } else {
+    const max = iw - c.measureText(face).width - w * .055; let f = w * .098; c.textAlign = 'left'; c.font = `800 ${f}px Besley`; const m = c.measureText(t.n).width; if (m > max) c.font = `800 ${f * max / m}px Besley`; c.fillText(t.n, b, y) }
   } else ring(c, w / 2, h / 2, w * .34, ink, 'Poste Restante', 'Edinburgh', ['8', 'trips']);
   perforate(c, 0, 0, w, h); return k;
 }

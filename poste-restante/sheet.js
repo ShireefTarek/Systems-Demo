@@ -48,7 +48,7 @@ export function press(stage, trips, imgs, hooks) {
     const b = stage.getBoundingClientRect(); W = b.width; H = b.height; const l = hooks.place(W, H), d = Math.min(devicePixelRatio || 1, 2);
     const old = L; L = { ...l, x: l.cx - W / 2, y: H / 2 - l.cy, w: l.cols * l.s + 2 * l.m, h: l.rows * l.s * RATIO + 2 * l.m };
     if (!old || Math.abs(old.s - L.s) > .5 || old.cols !== L.cols) {
-      const px = Math.min(Math.round(L.s * d), 640); S.forEach(o => { o.u.uT.value && o.u.uT.value.dispose(); o.u.uT.value = tex(stamp(o.t, o.t && imgs[o.i], px)) });
+      const px = Math.min(Math.round(L.s * d), 640); S.forEach(o => { o.u.uT.value && o.u.uT.value.dispose(); o.u.uT.value = tex(stamp(o.t, o.t && imgs[o.i], px, L.s < 150)) });
       rim.uT.value && rim.uT.value.dispose(); rim.uT.value = tex(margin(L.cols, L.rows, Math.round(L.s * d), Math.round(L.m * d))); L.g = new PlaneGeometry(L.w, L.h);
     } else L.g = old.g;
     r.setPixelRatio(d); r.setSize(W, H, false); cam.aspect = W / H; cam.position.z = H / 2 / Math.tan(Math.PI / 12); cam.updateProjectionMatrix();

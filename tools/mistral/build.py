@@ -14,6 +14,7 @@ def work(w, tag='a', eager=False):
 SCI = '<svg class="sci" viewBox="0 0 64 40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="5" d="M17 14.500L61 31M17 25.500L61 9"/><circle cx="11" cy="10" r="7.500" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="11" cy="30" r="7.500" fill="none" stroke="currentColor" stroke-width="5"/></svg>'
 NAV = [('index.html#formations', ('Formations', 'Courses', 'الأقسام')), ('travaux.html', ('Travaux', 'Student work', 'أعمال الطلبة')), ('visiter.html', ('Visiter', 'Visit', 'زيارة'))]
 APPLY = ('Candidater', 'Apply', 'قدّم الآن')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); from finish import finish
 def page(slug, title, main, js=(), pre=False, cls='', desc=None):
     cur = lambda h: ' aria-current="page"' if h == slug + '.html' else ''
     nav = ''.join(f'<a href="{h}"{cur(h)}>{T(t)}</a>' for h, t in NAV); tt = [x if slug == 'index' else f'{x} | École Mistral' for x in title]
@@ -29,7 +30,7 @@ def page(slug, title, main, js=(), pre=False, cls='', desc=None):
 <main id="main">{main}</main>
 <footer class="foot"><div class="strip" aria-hidden="true" dir="ltr">{''.join('<i></i>' for _ in range(7))}</div><div class="w"><p class="fb">{T('Quai du Vent-Debout<br>13002 Marseille','Quai du Vent-Debout<br>13002 Marseille, France','رصيف فان دوبو<br>مارسيليا 13002، فرنسا')}</p><p><a href="tel:{TELH}" dir="ltr">{TEL}</a><br><a href="mailto:{MAIL}" dir="ltr">{MAIL}</a></p><nav aria-label="Départements">{''.join(f'<a href="{k}.html">{T(v["n"])}</a>' for k, v in DEPT.items())}</nav></div></footer>
 <script src="base.js"></script>{''.join(f'<script src="{j}"></script>' for j in js)}</body></html>'''
-    open(OUT + slug + '.html', 'w').write(html)
+    open(OUT + slug + '.html', 'w').write(finish(html, OUT, 'mistral', slug, tt[0]))
 
 pick = lambda *n: [w for k in n for w in WORK if w[0].startswith(k)]
 home = f'''<section class="hero"><canvas id="cut" dir="ltr" role="img" aria-label="Mistral"></canvas><div class="tool" data-tool><p>{SCI}{T('Tirez un trait dans une lettre pour la couper.','Drag across a letter to cut it.','اسحب خطًا على أي حرف لتقصّه.')}</p><button type="button" id="glue" hidden>{T('Recoller','Glue it back','ألصقها من جديد')}</button></div>

@@ -73,13 +73,13 @@
   };
 
   /* per frame: move the bottle between the places reserved for it, pick the section, feed the liquid */
-  const ease = t => t * t * (3 - 2 * t), hour = $('#hour'), bar = $('#bar'), timeSec = $('.time'); let lastY = scrollY, lastHour = '';
+  const ease = t => t * t * (3 - 2 * t), hour = $('#hour'), bar = $('#bar'), timeSec = $('.time'), tell = $('.tell'); let lastY = scrollY, lastHour = '';
   const place = () => {
     const vh = innerHeight, y = scrollY; let best = 'hero', a = 0, f = 0;
     for (const s of secs) if (s.getBoundingClientRect().top < vh * .55) best = s.dataset.s;
     const tr = timeSec.getBoundingClientRect(), p = Math.max(0, Math.min(1, -tr.top / (tr.height - vh))), st = Math.min(2, Math.floor(p * 3));
     if (best != mode || (st != stage)) { const ch = st != stage; mode = best; stage = st; if (ch) $$('#notes li').forEach((l, i) => l.classList.toggle('on', i == st)); paint(); mode == 'time' && burst(.7) }
-    const min = p < 1 / 3 ? p * 90 : p < 2 / 3 ? 30 + (p - 1 / 3) * 810 : 300 + (p - 2 / 3) * 540, h = Math.floor(min / 60), mm = Math.round(min % 60 / 5) * 5, txt = min < 3 ? 'أول ما ترش' : 'بعد ' + [h && ['', 'ساعة', 'ساعتين'][h] || h && ar(h) + ' ساعات', mm && mm < 60 && ar(mm) + (mm > 10 ? ' دقيقة' : ' دقايق')].filter(Boolean).join(' و'); if (txt != lastHour) hour.textContent = lastHour = txt; bar.style.transform = `scaleX(${p})`;
+    const min = p < 1 / 3 ? p * 90 : p < 2 / 3 ? 30 + (p - 1 / 3) * 810 : 300 + (p - 2 / 3) * 540, h = Math.floor(min / 60), mm = Math.round(min % 60 / 5) * 5, txt = min < 3 ? 'أول ما ترش' : 'بعد ' + [h && ['', 'ساعة', 'ساعتين'][h] || h && ar(h) + ' ساعات', mm && mm < 60 && ar(mm) + (mm > 10 ? ' دقيقة' : ' دقايق')].filter(Boolean).join(' و'); if (txt != lastHour) hour.textContent = lastHour = txt; bar.style.transform = `scaleX(${p})`; tell.style.opacity = vh > innerWidth ? Math.max(0, Math.min(1, (tr.bottom / vh - .72) / .24)) : '';
     const R = slots.map(s => s.getBoundingClientRect()), S = slots.map(s => s.closest('[data-s]').getBoundingClientRect()); let r = R[0], x = r.left, t = r.top, w = r.width;
     for (let i = 1; i < R.length; i++) { const e = ease(Math.max(0, Math.min(1, 1 - S[i].top / vh))); x += (R[i].left - x) * e; t += (R[i].top - t) * e; w += (R[i].width - w) * e }
     const nb = [x, t, w, w * 1641 / 761]; if (!box || nb.some((v, i) => Math.abs(v - box[i]) > .2)) { bottle.style.transform = `translate3d(${x}px,${t}px,0) scale(${w / 480})`; dirty = Math.max(dirty, 2) } box = nb;

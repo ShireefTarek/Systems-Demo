@@ -6,7 +6,8 @@ a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:5px
 header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,4vw,56px);color:#fff;mix-blend-mode:difference;pointer-events:none}
 header *{pointer-events:auto}
 .mark svg{width:46px;display:block;fill:currentColor}
-nav{display:flex;gap:clamp(16px,2.4vw,36px);font-weight:600}nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+nav{display:flex;gap:clamp(16px,2.4vw,36px);font-weight:600}nav a{text-decoration:none;padding-block:.6rem}@media(hover:hover){nav a:hover{text-decoration:underline;text-underline-offset:6px}}
+.mark{margin:-6px;padding:6px}
 .spin{height:520vh}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
 .bg{position:absolute;inset:0}
@@ -25,7 +26,7 @@ nav{display:flex;gap:clamp(16px,2.4vw,36px);font-weight:600}nav a{text-decoratio
 .load{display:block;font-size:.85rem;opacity:.75;min-height:1.6em}
 .shelf{background:var(--blue);color:#fff;padding:clamp(80px,14vh,160px) 0 0;text-align:center;position:relative}
 h2{font-weight:900;font-size:clamp(2.4rem,6.6vw,6.4rem);line-height:1.2}
-.shelf>p{margin-top:12px;font-size:1.15rem}
+.shelf>h2,.shelf>p{padding-inline:20px;text-wrap:balance}.shelf>p{margin-top:12px;font-size:1.15rem}
 .row{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(4px,1.4vw,28px);max-width:1360px;margin:clamp(40px,8vh,90px) auto 0;padding:0 clamp(12px,3vw,40px);border-bottom:26px solid var(--sun)}
 .row canvas{width:100%;display:block;filter:drop-shadow(0 -2px 26px rgba(0,16,60,.45))}
 .cold{position:relative;min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:4vw;padding:12vh clamp(18px,6vw,100px);background:color-mix(in oklab,#eef6ff calc(var(--c,.2)*100%),var(--sun));overflow:hidden}
@@ -46,7 +47,10 @@ footer{background:var(--deep);color:#e6edf8;padding:clamp(40px,8vh,90px) clamp(1
  #can{height:min(50svh,calc(70vw*2.35));top:47%}.shadow{top:calc(47% + min(25svh,82vw) - 14px)}
  .note,.n2{inset-inline:18px;max-width:none;bottom:16px;text-align:center;font-size:.95rem}
  .row{grid-template-columns:repeat(3,1fr);row-gap:0}
- .cold{grid-template-columns:1fr;text-align:center}.cold label{margin-top:16px}input[type=range]{margin:auto}.deg{justify-content:center}#say{margin:auto}#can2{height:60svh}
+ /* the can stands next to its own temperature, so both are in view while the slider moves */
+ .cold{grid-template:"h h" auto "can deg" auto "can say" 1fr "l l" auto "r r" auto/auto 1fr;gap:0 5vw;align-content:center;padding:9svh 22px}.cold .inner{display:contents}.cold h2{grid-area:h;margin-bottom:3svh;position:relative}
+ #can2{grid-area:can;height:min(52svh,105vw)}.deg{grid-area:deg;align-self:end;flex-direction:column;gap:0;position:relative;z-index:2}.deg output{font-size:min(38vw,13rem);min-width:0}.deg span{font-size:1.5rem}#say{grid-area:say;margin-top:1rem;position:relative;z-index:2}
+ .cold label{grid-area:l;margin-top:3svh;position:relative;z-index:2}input[type=range]{grid-area:r;width:100%;position:relative;z-index:2}
 }
 @media(max-aspect-ratio:1/1) and (max-height:640px){.note,.n2{font-size:.86rem;line-height:1.5;bottom:10px}.load{display:none}}
 @media(max-height:520px) and (min-aspect-ratio:1/1){.note{bottom:14px;font-size:.9rem;line-height:1.5;max-width:14rem}.cold{padding-block:40px}.cold label{margin-top:10px}h2{font-size:2.2rem}.deg output{font-size:6rem}#say{font-size:1.05rem;min-height:2.4em}}
