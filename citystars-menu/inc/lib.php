@@ -83,7 +83,7 @@ function day_full($iso) { $d = strtotime($iso . ' 12:00'); return WEEK[(int) dat
 /* ---------- WhatsApp ---------- */
 function wa($text) { return 'https://wa.me/' . WHATSAPP . '?text=' . rawurlencode($text); }
 function trip_message($t) {
-    $m = ['السلام عليكم، ده طلب حجز من منيو الرحلات:', '', '*' . $t['name'] . '*'];
+    $m = ['السلام عليكم، ده طلب حجز من جدول الرحلات:', '', '*' . $t['name'] . '*'];
     if ($t['date'] !== '') $m[] = 'السفر: ' . day_full($t['date']);
     if ($t['days'] !== '') $m[] = 'المدة: ' . $t['days'];
     if ($t['air'] !== '') $m[] = 'الطيران: ' . $t['air'];

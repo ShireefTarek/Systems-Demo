@@ -155,7 +155,7 @@ function do_save() {
     });
     if (!$ok) return page_edit($old ? $old['id'] : 'new', $t, 'السيرفر مش قادر يحفظ. راجع صلاحيات فولدر data.');
     photos_tidy();
-    flash($old ? 'حفظنا التعديل.' : 'ضفنا «' . $t['name'] . '» للمنيو.');
+    flash($old ? 'حفظنا التعديل.' : 'ضفنا «' . $t['name'] . '» للجدول.');
     return go('?admin#' . rawurlencode($t['id']));
 }
 
@@ -242,7 +242,7 @@ function page_login($e = '', $name = '') {
   <label>اسم المستخدم<input type="text" name="user" value="<?= h($name) ?>" autocomplete="username" required maxlength="40"></label>
   <label>كلمة السر<input type="password" name="pass" autocomplete="current-password" required></label>
   <button class="go" name="do" value="login">ادخل</button>
-  <a class="back" href="./">ارجع للمنيو</a>
+  <a class="back" href="./">ارجع للجدول</a>
 </form>
 <?php });
 }
@@ -253,7 +253,7 @@ function page_password($e = '') {
   <label>كلمة السر الجديدة<small>8 حروف أو أرقام على الأقل</small><input type="password" name="pass" autocomplete="new-password" required minlength="8"></label>
   <label>الجديدة مرة كمان<input type="password" name="pass2" autocomplete="new-password" required minlength="8"></label>
   <button class="go" name="do" value="password">غيّرها</button>
-  <a class="back" href="?admin">ارجع للمنيو</a>
+  <a class="back" href="?admin">ارجع للجدول</a>
 </form>
 <?php });
 }
@@ -301,7 +301,7 @@ function page_edit($id, $t = null, $e = '') {
   </section>
   <section>
     <h2>الأسعار</h2>
-    <p class="hint">لو سبتها فاضية، المنيو هيكتب «السعر على الواتساب».</p>
+    <p class="hint">لو سبتها فاضية، الجدول هيكتب «السعر على الواتساب».</p>
     <div class="three rooms"><?php foreach ([0, 1, 2] as $k): ?><label>نوع الغرفة <?= $k + 1 ?><input type="text" name="room[<?= $k ?>]" value="<?= h($t['rooms'][$k] ?? '') ?>" maxlength="24"></label><?php endforeach; ?></div>
     <div class="levs"><?php foreach ($t['levels'] ?: [['a' => '', 'b' => '', 'p' => []]] as $i => $l) level_row($i, $l); ?></div>
     <template><?php level_row('N', ['a' => '', 'b' => '', 'p' => []]); ?></template>
@@ -329,7 +329,7 @@ function page_edit($id, $t = null, $e = '') {
     <label>ملاحظات قبل الحجز<small>كل ملاحظة في سطر</small><textarea name="notes" rows="5"><?= h(implode("\n", $t['notes'])) ?></textarea></label>
     <label class="check"><input type="checkbox" name="on" value="1"<?= $t['on'] ? ' checked' : '' ?>> ظاهرة للزوار</label>
   </section>
-  <div class="send"><a class="back" href="?admin">ارجع من غير حفظ</a><button class="go" name="do" value="save"><?= $new ? 'ضيفها للمنيو' : 'احفظ التعديل' ?></button></div>
+  <div class="send"><a class="back" href="?admin">ارجع من غير حفظ</a><button class="go" name="do" value="save"><?= $new ? 'ضيفها للجدول' : 'احفظ التعديل' ?></button></div>
 </form>
 <?php }, ['img' => trip_img($t), 'glow' => $t['glow']]);
 }

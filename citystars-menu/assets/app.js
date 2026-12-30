@@ -100,7 +100,7 @@
     const d = JSON.parse(t.dataset.trip), n = { adults: 1, child: 0, infant: 0 }, sum = $('.sum', t), go = $('.go', t), when = $('.when select', t);
     const steps = $$('.step', t), wa = go.href.split('?')[0], people = (c, a, b, m) => c === 1 ? a : c === 2 ? b : c + ' ' + m;
     function draw() {
-      const pick = $('.prices input:checked', t), m = ['السلام عليكم، ده طلب حجز من منيو الرحلات:', '', '*' + d.name + '*'];
+      const pick = $('.prices input:checked', t), m = ['السلام عليكم، ده طلب حجز من جدول الرحلات:', '', '*' + d.name + '*'];
       const who = [people(n.adults, 'فرد واحد', 'فردين', 'أفراد')];
       if (n.adults > 10) who[0] = n.adults + ' فرد';
       if (n.child) who.push(people(n.child, 'طفل', 'طفلين', n.child > 10 ? 'طفل' : 'أطفال'));

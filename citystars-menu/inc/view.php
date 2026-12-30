@@ -54,14 +54,14 @@ function view_menu($admin) {
     $first = null;
     foreach ($trips as $t) if (trip_visible($t)) { $first = $t; break; }
     $first = $first ?: ($trips[0] ?? null);
-    view_page('منيو رحلات ' . COMPANY, function () use ($trips, $admin) {
+    view_page('جدول رحلات ' . COMPANY, function () use ($trips, $admin) {
         ?>
-  <h1>منيو الرحلات</h1>
+  <h1>جدول الرحلات</h1>
   <p class="lead">اختار رحلتك وابعتهالنا على الواتساب بضغطة، وإحنا نكمّل معاك الحجز.</p>
 </header>
 <?php if ($admin) admin_bar(); ?>
 <?php if (!$trips): ?>
-<section class="empty"><p><?= $admin ? 'المنيو فاضي. دوس «ضيف رحلة» علشان تبدأ.' : 'بنجهّز الرحلات الجديدة. ابعتلنا على الواتساب ونقولك المتاح دلوقتي.' ?></p></section>
+<section class="empty"><p><?= $admin ? 'الجدول فاضي. دوس «ضيف رحلة» علشان تبدأ.' : 'بنجهّز الرحلات الجديدة. ابعتلنا على الواتساب ونقولك المتاح دلوقتي.' ?></p></section>
 <?php endif;
         foreach (sections($trips) as $name => $list): ?>
 <section class="sec">
@@ -70,7 +70,7 @@ function view_menu($admin) {
 </section>
 <?php endforeach; ?>
 <footer class="foot">
-  <p class="ask">مش لاقي اللي في بالك؟ <a href="<?= h(wa('السلام عليكم، عندي سؤال عن رحلة مش موجودة في المنيو.')) ?>" target="_blank" rel="noopener">اسألنا على الواتساب</a></p>
+  <p class="ask">مش لاقي اللي في بالك؟ <a href="<?= h(wa('السلام عليكم، عندي سؤال عن رحلة مش موجودة في الجدول.')) ?>" target="_blank" rel="noopener">اسألنا على الواتساب</a></p>
   <address><?= h(ADDRESS) ?><br><a href="tel:<?= h(PHONE) ?>" dir="ltr"><?= h(PHONE) ?></a></address>
   <p class="small"><span><?= h(LICENSE) ?></span><a href="<?= h(FACEBOOK) ?>" target="_blank" rel="noopener">فيسبوك</a><a href="<?= h(INSTAGRAM) ?>" target="_blank" rel="noopener">إنستجرام</a><?php if (!$admin && !PREVIEW): ?><a href="?admin" rel="nofollow">دخول الإدارة</a><?php endif; ?></p>
 </footer>

@@ -13,5 +13,5 @@ const LICENSE = 'ترخيص سياحة رقم 1277';
 const FACEBOOK = 'https://www.facebook.com/citystarstours/';
 const INSTAGRAM = 'https://www.instagram.com/city_stars_tours/';
 
-// أقسام المنيو بالترتيب اللي بتظهر بيه
+// أقسام الجدول بالترتيب اللي بتظهر بيه
 const SECTIONS = ['عمرة', 'برة مصر', 'جوه مصر'];
