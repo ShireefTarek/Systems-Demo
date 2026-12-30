@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لمّة | مطعم أكل مصري</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23b81f2d'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23f4f1ea'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%231c2d73'/%3E%3C/svg%3E">
+<meta property="og:title" content="لمّة | مطعم أكل مصري"><meta property="og:type" content="website"><meta property="og:image" content="https://shireeftarek.github.io/Systems-Demo/shared/shots/lamma.jpg">
+<meta name="description" content="لمّة: ترابيزة أكل مصري مفروشة قدامك. اسحبها، اختار الأطباق، واحجز مكانك.">
+<meta name="theme-color" content="#1c2d73">
+<link rel="preload" as="image" href="assets/mid-s.webp" media="(max-width:600px),(max-height:500px)"><link rel="preload" as="image" href="assets/mid.webp" media="(min-width:600.02px) and (min-height:500.02px)">
+<link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="../shared/preload.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- loader --><div id="pre" role="progressbar" aria-label="تحميل الصفحة" aria-valuemin="0" aria-valuemax="100"><style>#pre{background:#1c2d73;color:#f4f1ea;transition:opacity .5s ease .25s}#pre.go{opacity:0}
+#pre svg{position:absolute;left:50%;top:44%;width:min(62vmin,30rem);transform:translate(-50%,-50%);overflow:visible}#pre .pt{fill:var(--c);opacity:0;transform:scale(.4);transform-origin:0 0;transition:opacity .25s,transform .45s cubic-bezier(.2,1.5,.4,1)}#pre .pt.on{opacity:1;transform:none}#pre .th{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:7 7}#pre p{font:700 1.3rem/1.6 Beiruti,sans-serif}#pre.go svg{transform:translate(-50%,-50%) scale(1.7);transition:transform .7s ease-in}</style>
+<svg aria-hidden="true" viewBox="-200 -200 400 400"></svg>
+<p>بنفرش المفرش <span data-p>٠٪</span></p><button type="button" hidden>ادخل من غير ما تستنى</button></div><noscript><style>#pre{display:none}</style></noscript>
+<script>(()=>{const s=document.querySelector('#pre svg'),P=(L,w,b)=>`M0,${-b}C${w},${-b-L*.22} ${w*.86},${-b-L*.66} 0,${-b-L}C${-w*.86},${-b-L*.66} ${-w},${-b-L*.22} 0,${-b}Z`;let h='';for(const[n,L,w,b,c,o]of[[16,70,20,120,'#f0a81c',0],[16,52,15,120,'#b81f2d',.5],[16,40,11,72,'#f4f1ea',0],[8,66,18,4,'#59b7d3',0]])for(let i=0;i<n;i++)h+=`<g transform="rotate(${360*(i+o)/n})"><g class="pt" style="--c:${c}"><path d="${P(L,w,b)}"/><path class="th" d="${P(L*.8,w*.66,b+L*.1)}"/></g></g>`;s.innerHTML=h;const a=[...s.querySelectorAll('.pt')];
+const m=matchMedia('(max-width:600px),(max-height:500px)').matches?'-s':'';window.SM=m;PRE={out:900,files:['fatar','ghada','fahm','helw','mid','ful','taameya','bread','koshary','mahshi','molokhia','kofta','salad','tahini','konafa','omali','tea'].map(n=>`assets/${n}${m}.webp`),draw(p){a.forEach((e,i)=>e.classList.toggle('on',i<p*a.length))}}})()</script><script src="../shared/js/preload.js"></script><!-- /loader -->
+
+<main id="stage" aria-label="ترابيزة لمّة">
+  <div id="world">
+    <h1 class="vh">لمّة، مطعم أكل مصري</h1>
+    <div class="note n1"><h2>أكل البيت، بس على ترابيزة أكبر</h2><p>كل طبق بينزل في النص وبيتقسم على اللي قاعدين. اطلب كتير ودوق من كل حاجة.</p></div>
+    <div class="note n2"><h2>تعالوا</h2><p>٢٤ شارع البستان، وسط البلد<br>كل يوم من ٩ الصبح لـ ١ بالليل<br><a href="tel:+20220000024" dir="ltr">02 2000 0024</a></p></div>
+  </div>
+</main>
+
+<p id="hint" aria-hidden="true">اسحب الترابيزة، ودوس على أي طبق</p>
+
+<nav id="map" aria-label="أركان الترابيزة"><button type="button" data-go="ghada">الغدا</button><button type="button" data-go="fatar">الفطار</button><button type="button" data-go="helw">الحلو</button><button type="button" data-go="fahm">المشاوي</button><button type="button" data-go="mid" class="mid" aria-label="نص الترابيزة"></button><i id="eye" aria-hidden="true"></i></nav>
+
+<section id="card" aria-labelledby="cn" hidden>
+  <button type="button" class="x" id="back">ارجع للترابيزة</button>
+  <h2 id="cn"></h2><p id="cd"></p><h3>جواه</h3><ul id="ci"></ul>
+  <div class="buy"><b id="cp"></b><button type="button" id="add">حطّه على الترابيزة</button></div>
+  <div class="turn"><button type="button" id="prev">الطبق اللي قبله</button><button type="button" id="next">الطبق اللي بعده</button></div>
+</section>
+
+<aside id="bill">
+  <button type="button" id="tab" aria-expanded="false" aria-controls="paper"><span id="tl">الحساب</span><b id="tt">٠ ج</b></button>
+  <div id="paper" hidden><div class="roll" tabindex="-1">
+    <h2>لمّة</h2><p class="ad">٢٤ شارع البستان، وسط البلد</p>
+    <ul id="lines"></ul><p id="empty">لسه مفيش أطباق. اسحب الترابيزة ودوس على اللي يعجبك.</p>
+    <p class="tot"><span>المجموع</span><b id="tot">٠ ج</b></p>
+    <form id="book"><h3>كام واحد في اللمّة؟</h3>
+      <div class="ppl"><button type="button" data-n="-1" aria-label="نقّص واحد">−</button><svg id="round" viewBox="-100 -100 200 200" role="img"></svg><button type="button" data-n="1" aria-label="زوّد واحد">+</button></div>
+      <fieldset id="days"><legend>إمتى؟</legend></fieldset><fieldset id="hours"><legend>الساعة</legend></fieldset>
+      <button class="go">احجز الترابيزة</button></form>
+    <div id="done" hidden><b class="stamp">محجوزة</b><p id="dt"></p><button type="button" id="again">عدّل الحجز</button></div>
+  </div></div>
+</aside>
+<p class="vh" id="live" aria-live="polite"></p>
+<script src="app.js"></script>
+</body></html>
