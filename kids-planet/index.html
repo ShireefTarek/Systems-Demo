@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kids Planet | A nursery for ages 1 to 5</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2354c980'/%3E%3Cpath d='M5 22c8 5 15-1 22-3' stroke='%23f0402f' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:title" content="Kids Planet | A nursery for ages 1 to 5"><meta property="og:type" content="website"><meta property="og:image" content="https://shireeftarek.github.io/Systems-Demo/shared/shots/kids-planet.jpg">
+<meta name="description" content="Draw a character and let it walk you around our nursery: classrooms, playground, kitchen and teachers.">
+<meta name="theme-color" content="#ffcd2b">
+<link rel="modulepreload" href="../shared/js/three.plus.min.js">
+<link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="../shared/preload.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-m="draw">
+<!-- loader --><div id="pre" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><style>#pre{background:#ffcd2b;color:#1d2250;transition:opacity .6s .15s}#pre.go{opacity:0}#pre svg{position:absolute;left:50%;top:45%;width:min(62vmin,24rem);transform:translate(-50%,-50%)}#pre p{font:400 1.4rem/1.6 'Bagel Fat One',sans-serif}</style>
+<svg aria-hidden="true" viewBox="0 0 200 200"><defs><clipPath id="pc"><circle cx="100" cy="100" r="80"/></clipPath></defs><circle cx="100" cy="100" r="80" fill="#fff"/><path id="scr" clip-path="url(#pc)" d="M30,40L62,20 28,72 98,18 20,104 134,18 20,138 162,28 30,164 180,48 44,180 188,72 70,190 190,104 104,192 186,132 134,190 178,160" fill="none" stroke="#54c980" stroke-width="17" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 200" stroke-dashoffset="100"/><circle cx="100" cy="100" r="80" fill="none" stroke="#1d2250" stroke-width="5"/></svg>
+<p>Colouring in the planet <span data-p>0%</span></p><button type="button" hidden>Go in without waiting</button></div><noscript><style>#pre{display:none}</style></noscript>
+<script>(()=>{const s=document.querySelector('#scr');PRE={files:['../shared/js/three.plus.min.js'],extra:2,out:700,draw(p){s.setAttribute('stroke-dashoffset',100-p*100)}}})()</script><script src="../shared/js/preload.js"></script><!-- /loader -->
+
+<canvas id="world" tabindex="-1" aria-label="A small clay planet. Drag it, or use the left and right arrow keys, to walk around."></canvas>
+<section id="draw" aria-labelledby="t">
+  <div class="hi"><h1 id="t">Kids Planet</h1><p>Draw somebody. They'll show you round our nursery.</p></div>
+  <div id="sheet"><canvas id="pad" aria-label="Drawing paper"></canvas></div>
+  <div class="do"><button type="button" id="live">Bring them to life</button><button type="button" id="auto">Draw one for me</button><button type="button" id="undo" disabled>Undo</button></div>
+</section>
+<nav id="box" aria-label="Crayons"></nav>
+<section id="tell" aria-live="polite"></section>
+<section id="wall" hidden aria-labelledby="wh"><div id="hang"></div>
+  <div id="come"><h2 id="wh" tabindex="-1">Come and see it</h2><p>Bring the artist along. A visit takes half an hour, and they can stay and play. Places are 6,500 EGP a month with lunch.</p>
+  <form novalidate><label>Artist's name<input name="n" autocomplete="off"></label><fieldset><legend>How old?</legend></fieldset><fieldset><legend>Which morning?</legend></fieldset><p class="err" role="alert"></p><button class="go">Book the visit</button></form>
+  <button type="button" id="back">Back to the planet</button></div></section>
+<script type="module" src="app.js"></script>
+</body></html>
