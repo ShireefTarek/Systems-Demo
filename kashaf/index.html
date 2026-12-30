@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كشّاف، معرض عربيات مستعملة في ٦ أكتوبر</title>
+<meta name="description" content="عربيات مستعملة بتقرير فحص مكتوب: تخانة البوية، تاريخ الصيانة، والقسط الشهري قبل ما تنزل من البيت.">
+<meta name="theme-color" content="#0f1316">
+<meta property="og:title" content="كشّاف، معرض عربيات مستعملة">
+<meta property="og:description" content="نوّر الكشافات وشوف كل حاجة قبل ما تدفع.">
+<meta property="og:image" content="https://shireeftarek.github.io/Systems-Demo/shared/shots/kashaf.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1316'/%3E%3Cpath d='M15 7c-7 0-9 5-9 9s2 9 9 9z' fill='%23eaf4fc'/%3E%3Cpath d='M18 10h8M18 16h9M18 22h8' stroke='%23eaf4fc' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/car.bin" as="fetch" crossorigin>
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/preload.css">
+<link rel="stylesheet" href="style.css">
+<noscript><style>#pre{display:none}</style></noscript>
+</head>
+<body data-g="p">
+<div id="pre" role="progressbar" aria-label="التحميل" aria-valuemin="0" aria-valuemax="100"><div class="eyes" aria-hidden="true"></div><p>بنسخّن الموتور <span data-p>٠٪</span></p><button type="button" hidden>ادخل على طول</button></div>
+<script>window.PRE={extra:.6,out:900,files:[],draw(p,el){const e=el.querySelectorAll('.eyes i');e.forEach((n,i)=>n.classList.toggle('on',p*(e.length+.4)>i+.4))}};
+(()=>{const h=document.querySelector('.eyes');let s='';for(let i=0;i<9;i++){const k=1/(1+i*.62);s+=`<i style="--k:${k.toFixed(3)}"><b></b><b></b></i>`}h.innerHTML=s})()</script>
+<script src="../shared/js/preload.js"></script>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<a class="mark" href="#p">كشّاف</a>
+
+<nav id="gear" aria-label="أقسام الموقع">
+  <span class="slot" aria-hidden="true"></span>
+  <a href="#p" data-k="p"><b>P</b><span>وقوف</span></a>
+  <a href="#r" data-k="r"><b>R</b><span>تاريخها</span></a>
+  <a href="#n" data-k="n"><b>N</b><span>المعرض</span></a>
+  <a href="#d" data-k="d"><b>D</b><span>تجربة</span></a>
+  <span class="knob" aria-hidden="true"></span>
+</nav>
+
+<main>
+<section id="p" class="stage">
+  <div class="say">
+    <h1><span class="off">العربية المستعملة بتتباع في الضلمة.</span><span class="on">هنا بتشوف كل حاجة قبل ما تدفع.</span></h1>
+    <button id="lights" type="button" aria-pressed="false"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><g class="tick"><path d="M32 6v9"/></g><path class="ic" d="M31 22c-7 0-9 5-9 10s2 10 9 10zM35 25h8M35 32h9M35 39h8"/></svg><span>نوّر الكشافات</span></button>
+    <div id="paints" role="group" aria-label="لون العربية"></div>
+  </div>
+  <p class="hint">اسحب العربية يمين وشمال ولفّ حواليها</p>
+</section>
+
+<section id="r" class="stage">
+  <div class="rail"><label for="tube">حرّك اللمبة على البوية</label><input id="tube" type="range" min="-100" max="100" value="-20"></div>
+  <div id="tags" aria-hidden="true"></div>
+  <div class="file">
+    <h2>تاريخها مكتوب، مش محكي</h2>
+    <div class="odo" role="img" aria-label="العداد"><div></div><span>كم</span></div>
+    <div id="years" role="tablist" aria-label="تاريخ العربية"></div>
+    <p id="event" role="tabpanel" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="n">
+  <div class="ask">
+    <h2>قسطك كام في الشهر؟</h2>
+    <p>حرّك المؤشر. العربية اللي في ميزانيتك تفضل منوّرة، والباقي نوره يطفي.</p>
+    <div class="set">
+      <fieldset id="dp"><legend>المقدّم</legend></fieldset>
+      <fieldset id="yr"><legend>المدة</legend></fieldset>
+    </div>
+  </div>
+  <div class="dial">
+    <svg viewBox="0 0 400 232" aria-hidden="true"><g id="ticks"></g><g id="needle"><path d="M194 200 199 44h2l5 156z"/><circle cx="200" cy="200" r="15"/></g></svg>
+    <input id="money" type="range" min="10000" max="70000" step="500" value="30000" aria-label="القسط الشهري بالجنيه">
+    <output id="sum" for="money"></output>
+  </div>
+  <p id="count" aria-live="polite"></p>
+  <ul id="lot"></ul>
+</section>
+
+<section id="d" class="stage">
+  <div class="book">
+    <h2>خدها لفّة قبل ما تقرر</h2>
+    <form id="form">
+      <label class="sel">العربية<select id="pick" name="car"></select></label>
+      <fieldset id="day"><legend>اليوم</legend></fieldset>
+      <fieldset id="hour"><legend>الساعة</legend></fieldset>
+      <fieldset id="place"><legend>المكان</legend></fieldset>
+      <button class="go" type="submit">احجز اللفّة</button>
+    </form>
+    <div id="ok" hidden tabindex="-1"><p></p><button type="button">احجز معاد تاني</button></div>
+    <p class="foot">كشّاف، المحور المركزي، ٦ أكتوبر. كل يوم من ١١ الصبح لـ١١ بالليل. لو غيّرت رأيك، رجّعها في ٧ أيام أو ٥٠٠ كيلو.</p>
+  </div>
+</section>
+</main>
+
+<dialog id="card" aria-labelledby="cn"><button class="x" type="button" aria-label="اقفل"></button><img alt=""><div class="in"><h2 id="cn"></h2><p class="sp"></p>
+  <div class="two"><figure><svg id="map" viewBox="0 0 300 380" role="img" aria-label="تخانة البوية بالميكرون"></svg><figcaption></figcaption></figure>
+  <div class="cash"><p class="mo"></p><p class="pr"></p><ul class="li"></ul><button class="go" type="button">احجز لفّة بيها</button></div></div></div></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

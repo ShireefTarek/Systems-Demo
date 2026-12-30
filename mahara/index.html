@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محارة | تشطيب شقق ومطابخ تسليم مفتاح</title>
+<meta name="description" content="ادهن الشقة بإيدك واختار لون مطبخك وأرضيتك، واحسب التشطيب هيكلفك كام قبل ما تكلمنا.">
+<meta property="og:title" content="محارة | تشطيب شقق ومطابخ تسليم مفتاح">
+<meta property="og:description" content="ادهن الشقة بإيدك واختار لون مطبخك وأرضيتك، واحسب التشطيب هيكلفك كام.">
+<meta property="og:image" content="https://shireeftarek.github.io/Systems-Demo/shared/shots/mahara.jpg">
+<meta name="theme-color" content="#a5a19a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d59b8'/%3E%3Crect x='5' y='6' width='19' height='8' rx='2' fill='%23fff'/%3E%3Cpath d='M24 10h4v7H16v10' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preload" href="../shared/fonts/kufam-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/preload.css">
+<link rel="stylesheet" href="style.css">
+<noscript><style>#pre{display:none}</style></noscript>
+</head>
+<body>
+<div id="pre" role="progressbar" aria-label="تحميل الموقع" aria-valuemin="0" aria-valuemax="100">
+  <div class="coat"><b>محارة</b></div><img class="r" src="assets/roller.webp" width="422" height="438" alt="">
+  <p><span data-p>٠٪</span></p><button hidden>ادخل من غير ما تستنى</button>
+</div>
+<script>
+const tall=innerWidth/innerHeight<.98,C=tall?'tall':'wide';
+PRE={files:['raw','finw','finb','mask'].map(k=>`assets/${C}-${k}.webp`).concat('assets/lut.png','assets/plaster.webp'),extra:.15,out:900,draw(p,e){e.style.setProperty('--p',p)}};
+</script>
+<script src="../shared/js/preload.js"></script>
+
+<nav aria-label="القايمة">
+  <a class="tape logo" href="#room">محارة</a>
+  <div><a class="tape" href="#days">٩٠ يوم</a><a class="tape" href="#price">بكام؟</a><a class="tape" href="#book">احجز معاينة</a></div>
+</nav>
+
+<main>
+<section id="room" aria-label="شقتك">
+  <canvas id="gl" role="img" aria-label="مطبخ شقة ع المحارة، بيتحول لمطبخ متشطب لما تدهنه"></canvas>
+  <h1><span class="tape">لسه مستلمها</span> <span class="tape">ع المحارة؟</span> <span class="tape sm">امسك الرولة وادهنها إنت.</span></h1>
+  <button class="tape" id="all">ادهنها كلها</button>
+  <img id="roll" src="assets/roller.webp" width="422" height="438" alt="" draggable="false">
+  <div id="deck" hidden>
+    <div id="tabs" role="tablist" aria-label="اختار الحاجة اللي عايز تغيّرها"></div>
+    <div id="chips" role="tabpanel" tabindex="-1"></div>
+    <button id="reset" type="button">رجّعها ع المحارة</button>
+  </div>
+</section>
+
+<section id="days" aria-labelledby="dh">
+  <div class="pin">
+    <h2 id="dh" class="vh">من المحارة للمفتاح في ٩٠ يوم</h2>
+    <div class="pics"></div>
+    <div class="note" aria-live="off"></div>
+    <div class="metre" aria-hidden="true"><canvas></canvas><div class="case"><small>يوم</small><b>١</b></div></div>
+  </div>
+</section>
+
+<section id="price" aria-labelledby="ph">
+  <h2 id="ph">الشقة دي تتشطب بكام؟</h2>
+  <div class="plan"><svg viewBox="0 0 1000 700" role="img" aria-label="رسم الشقة"></svg></div>
+  <form id="calc">
+    <label for="m2">مساحة الشقة <output id="om"></output></label>
+    <input id="m2" type="range" min="60" max="300" step="5" value="130">
+    <label for="km">طول المطبخ <output id="ok"></output></label>
+    <input id="km" type="range" min="2" max="10" step=".5" value="5">
+    <fieldset><legend>مستوى التشطيب</legend>
+      <label><input type="radio" name="lv" value="0"><span><b>عملي</b>سيراميك وزوايا مظبوطة وخامة تستحمل</span></label>
+      <label><input type="radio" name="lv" value="1" checked><span><b>مرتاح</b>بورسلين وسقف جبس ومطبخ بولي لاك</span></label>
+      <label><input type="radio" name="lv" value="2"><span><b>على الآخر</b>رخام وخشب طبيعي وكل حاجة على المقاس</span></label>
+    </fieldset>
+  </form>
+  <div class="bill" aria-live="polite">
+    <h3>المقايسة</h3><dl></dl>
+    <p class="sum"><span>الإجمالي</span><b></b></p>
+    <p class="fine"></p>
+  </div>
+</section>
+
+<section id="book" aria-labelledby="bh">
+  <canvas id="gl2" role="img" aria-label="مطبخك بالليل"></canvas>
+  <form novalidate>
+    <h2 id="bh">فاضل تولّع النور.</h2>
+    <p id="msg">اكتب بياناتك ودوس على المفتاح، ونكلمك نحدد ميعاد المعاينة. المعاينة ببلاش.</p>
+    <div class="plate">
+      <label>اسمك<input name="n" autocomplete="name" required></label>
+      <label>موبايلك<input name="t" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></label>
+      <label>الشقة فين؟<input name="a" autocomplete="address-level2" required></label>
+    </div>
+    <button class="switch" aria-label="ولّع النور واحجز المعاينة"><i></i></button>
+  </form>
+  <address>المعرض والورشة في شارع التسعين، التجمع الخامس. مفتوحين كل يوم من ١١ الصبح لـ ٩ بالليل، والجمعة بعد الصلاة.</address>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
