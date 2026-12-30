@@ -23,7 +23,7 @@
   skip && skip.addEventListener('click', leave);
   const frame = now => {
     if (open) return; const dt = Math.min(now - prev, 100); prev = now; shown = Math.min(target(), shown + dt / min, 1);
-    const n = Math.floor(shown * 100 + .001); say.textContent = root.lang === 'en' ? n + '%' : n.toLocaleString('ar-EG') + '٪'; el.setAttribute('aria-valuenow', n); o.draw && o.draw(shown, el);
+    const n = Math.floor(shown * 100 + .001); say.textContent = root.lang !== 'ar' ? n + '%' : n.toLocaleString('ar-EG') + '٪'; el.setAttribute('aria-valuenow', n); o.draw && o.draw(shown, el);
     if (skip && now - born > 15000) skip.hidden = false;
     if (n >= 100 || now - moved > 30000) return setTimeout(leave, 120);
     requestAnimationFrame(frame);
