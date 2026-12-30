@@ -1,14 +1,15 @@
-import * as T from '../shared/js/three.plus.min.js';
 import { trace, measure, area } from './section.js';
+/* the page opens on every second frame; the frames in between and the 3D library arrive straight after */
+const opened = PRE.opened;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = t => t * t * t * (t * (6 * t - 15) + 10), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---- the opening: one shot, moved by the scroll ---- */
 {
-  const story = $('#story'), cv = $('.stage canvas'), c = cv.getContext('2d'), says = $$('.s'), files = PRE.files, tall = PRE.tall, n = files.length, imgs = files.map(f => { const i = new Image(); i.src = f; return i });
+  const story = $('#story'), cv = $('.stage canvas'), c = cv.getContext('2d'), says = $$('.s'), files = PRE.all, tall = PRE.tall, n = files.length, imgs = files.map((f, k) => { const i = new Image(); if (k % 2) opened.then(() => { i.src = f }); else i.src = f; return i }), has = m => m && m.complete && m.naturalWidth;
   const KEY = [[0, 0], [.07, 0], [.28, 24], [.42, 28], [.62, 55], [.73, 60], [.94, 84], [1, 84]], WHEN = [[-1, .11], [.24, .45], [.57, .75], [.88, 2]];
   let W = 0, H = 0, cur = -1, at = 0, want = 0, run = 0;
   const paint = f => {
-    let i = clamp(Math.round(f / 84 * (n - 1)), 0, n - 1); if (i === cur && W === cv.width) return; const m = imgs[i]; if (!m.complete || !m.naturalWidth) { m.onload = () => { cur = -1; paint(at) }; return }
+    let i = clamp(Math.round(f / 84 * (n - 1)), 0, n - 1); if (i === cur && W === cv.width) return; let m = imgs[i]; if (!has(m)) { m.onload = () => { cur = -1; paint(at) }; i = [i - 1, i + 1].find(k => has(imgs[k])); if (i === undefined || i === cur) return; m = imgs[i] }
     cur = i; const k = Math.max(W / m.naturalWidth, H / m.naturalHeight), w = m.naturalWidth * k, h = m.naturalHeight * k; c.clearRect(0, 0, W, H); c.drawImage(m, (W - w) * (tall ? .5 : .82), (H - h) * .32, w, h);
   };
   const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.width = Math.round(cv.clientWidth * d); H = cv.height = Math.round(cv.clientHeight * d); cur = -1; read(); paint(at) };
@@ -44,6 +45,7 @@ for (const e of Object.values(Q)) e.addEventListener('change', price); addEventL
 $('#quote form').addEventListener('submit', e => { e.preventDefault(); const m = $('#em'), bad = !/^\S+@\S+\.\S+$/.test(m.value.trim()); m.setAttribute('aria-invalid', bad); $('#msg').textContent = bad ? 'Add a work email and we will send the price there.' : `Thank you. The firm price and a drawing will reach ${m.value.trim()} within one working day.`; if (bad) m.focus() });
 
 /* ---- draw a section and watch it turn into metal ---- */
+const T = await opened.then(() => import('../shared/js/three.plus.min.js')).catch(() => null);
 {
   const pad = $('.pad'), box = $('#draw'), again = $('#again'), read = $('#read'), touch = matchMedia('(pointer:coarse)').matches, N = 240, MM = .5, PEN = 11, sm = Object.assign(document.createElement('canvas'), { width: N, height: N }), sc = sm.getContext('2d', { willReadFrequently: true }), pc = pad.getContext('2d');
   let strokes = [], down = false, timer = 0, busy = false, mine = false;

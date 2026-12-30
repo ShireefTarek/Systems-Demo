@@ -34,3 +34,5 @@
 استخراج فريمات الكان من الفيديو: `python3 tools/spin360.py can-white.mp4 can-dark.mp4 v-super-soda/assets/spin` (محتاج FFmpeg وOpenCV).
 
 مصادر الصور والأدوات في [`credits.html`](credits.html).
+
+بعد إضافة موقع أو تغيير اسمه في الصفحة الرئيسية: `python3 tools/names.py` بيعمل خط صغير لكل اسم (٢ كيلو بدل ٥٠).

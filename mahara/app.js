@@ -131,7 +131,7 @@ let cur = -1, dv = -1; const runDays = () => {
   let c = 0; DAYS.forEach(([n], i) => { const k = i ? clamp((day - n + 5) / 7) : 1; P5[i].style.clipPath = k >= 1 ? 'none' : `inset(0 0 0 ${(1 - k) * 100}%)`; P5[i].style.visibility = k > 0 ? 'visible' : 'hidden'; if (k > .5) c = i });
   if (c !== cur) { cur = c; N5.forEach((e, i) => e.classList.toggle('on', i == c)) }
 };
-new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); $$('[data-src]', pics).forEach(i => i.src = i.dataset.src); snapOn = true; snap() } }, { rootMargin: '900px' }).observe(days);
+new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); PRE.opened.then(() => { $$('[data-src]', pics).forEach(i => i.src = i.dataset.src); snapOn = true; snap() }) } }, { rootMargin: '900px' }).observe(days);
 
 /* ---- estimate ---- */
 const f = $('#calc'), svg = $('.plan svg'), LV = [[6400, 15000], [9800, 26000], [16800, 47000]];
