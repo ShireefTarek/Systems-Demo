@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نَفَس | مركز غوص في دهب</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23053a55'/%3E%3Ccircle cx='14' cy='19' r='7' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Ccircle cx='22' cy='9' r='3' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<meta property="og:title" content="نَفَس | مركز غوص في دهب"><meta property="og:type" content="website"><meta property="og:image" content="https://shireeftarek.github.io/Systems-Demo/shared/shots/nafas.jpg">
+<meta name="description" content="انزل لحد أربعين متر في نفس واحد، وشوف كل كورس غوص على العمق اللي بيوصّلك له.">
+<meta name="theme-color" content="#06405c">
+<link rel="preload" href="../shared/fonts/readex-pro-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="../shared/preload.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- loader --><div id="pre" role="progressbar" aria-label="تحميل الصفحة" aria-valuemin="0" aria-valuemax="100"><style>#pre{background:#06405c;color:#fff;transition:opacity .9s .2s}#pre.go{opacity:0}#pre svg{position:absolute;left:50%;top:46%;width:min(70vmin,30rem);transform:translate(-50%,-50%);overflow:visible;transition:transform 1.1s cubic-bezier(.6,0,.9,.4)}#pre.go svg{transform:translate(-50%,-50%) scale(3.4)}#pre p{font:300 1.3rem/1.6 'Readex Pro',sans-serif}</style>
+<svg aria-hidden="true" viewBox="-100 -100 200 200"><g fill="none" stroke="#fff"><circle id="lg1" r="10" stroke-width="1.4"/><circle id="lg2" r="10" stroke-width=".7" opacity=".6"/><circle id="lg3" r="10" stroke-width=".4" opacity=".4"/></g></svg>
+<p>خد نفس <span data-p>٠٪</span></p><button type="button" hidden>ادخل من غير ما تستنى</button></div><noscript><style>#pre{display:none}</style></noscript>
+<script>(()=>{const m=window.SM=matchMedia('(max-width:600px) and (orientation:portrait)').matches?'-s':'',c=[1,2,3].map(i=>document.querySelector('#lg'+i));PRE={files:['surface','reef','turtle','fan','wreck','inside','coral'].map(n=>`assets/${n}${m}.webp`),extra:1,out:900,draw(p){c.forEach((e,i)=>e.setAttribute('r',8+p*(54+i*15)))}}})()</script><script src="../shared/js/preload.js"></script><!-- /loader -->
+
+<canvas id="sea" aria-hidden="true"></canvas>
+<nav id="gauge" aria-label="العمق"><i id="line"></i><ol></ol><div id="dep" aria-hidden="true"><b></b><span>متر</span></div></nav>
+<main>
+  <section data-d="0" id="top"><div class="t"><h1 id="word">نَفَس</h1><p class="lead">خد نفس طويل وانزل.</p><p>مركز غوص في دهب، من أول غطسة لحد أربعين متر.</p></div></section>
+  <section data-d="5"><div class="t"><h2>أول غطسة</h2><p>مش محتاج رخصة، ولا حتى تعرف تعوم. المدرب ماسك إيدك من الشط للشط، أربعين دقيقة على الشعاب.</p><p class="pr"><b>١٬٩٠٠ جنيه</b> للفرد، شاملة المعدات والصور</p><button type="button" data-b="0">احجز أول غطسة</button></div></section>
+  <section data-d="12"><div class="t"><h2>هنا الأحمر بيختفي</h2><p>المية بتاكل الألوان واحد واحد، والأحمر أولهم. حرّك الكشاف على السلحفة وهيرجع.</p></div></section>
+  <section data-d="18"><div class="t"><h2>رخصة المية المفتوحة</h2><p>أربع أيام: يومين على الشط ويومين في البحر. بعدها تغطس مع صاحبك في أي مكان في الدنيا لحد ١٨ متر.</p><p class="pr"><b>١٤٬٥٠٠ جنيه</b> شاملة الكتاب والمعدات والشهادة</p><button type="button" data-b="1">احجز الكورس</button></div></section>
+  <section data-d="30"><div class="t"><h2>المتقدّم</h2><p>خمس غطسات في يومين، منهم واحدة بالليل وواحدة على المركب الغرقانة.</p><p class="pr"><b>١١٬٠٠٠ جنيه</b> شاملة المركب والغدا</p><button type="button" data-b="2">احجز المتقدّم</button></div></section>
+  <section data-d="40"><div class="t"><h2>الغوص العميق</h2><p>آخر عمق مسموح بيه للهواة. هتدخل جوه المركب ومعاك كشاف ومدرب لكل اتنين.</p><p class="pr"><b>٩٬٥٠٠ جنيه</b> ليومين وأربع غطسات</p><button type="button" data-b="3">احجز العميق</button></div></section>
+  <section data-d="40" id="end"><div class="t"><h2>نفسك خلص</h2><p>بص حواليك بالكشاف آخر مرة، ويلا نطلع.</p><button type="button" id="up">اطلع خد نفسك</button></div></section>
+</main>
+<section id="book" hidden aria-labelledby="bh"><div class="sh"><button type="button" id="dive">انزل تاني</button>
+  <form novalidate><h2 id="bh" tabindex="-1">تنزل إمتى؟</h2>
+    <fieldset id="fc"><legend>الغطسة</legend></fieldset><fieldset id="fd"><legend>اليوم</legend></fieldset>
+    <fieldset class="n"><legend>كام واحد؟</legend><button type="button" data-n="-1" aria-label="قلّل">−</button><output>٢</output><button type="button" data-n="1" aria-label="زوّد">+</button></fieldset>
+    <p id="tot"></p><button class="go">احجز مكانك</button></form>
+  <div id="ok" hidden tabindex="-1"><h2>مستنيينك على الشط</h2><p></p><button type="button" id="ed">غيّر الحجز</button></div></div></section>
+<script src="app.js"></script>
+</body></html>
