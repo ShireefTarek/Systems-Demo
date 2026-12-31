@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f03a1f">
 <link rel="preload" href="../shared/fonts/league-gothic-la.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="../shared/preload.css"><link rel="stylesheet" href="style.css">
-<link rel="modulepreload" href="../shared/js/three.plus.min.js"><link rel="modulepreload" href="letters.js">
+<link rel="modulepreload" href="../shared/js/three.plus.min.js"><link rel="modulepreload" href="letters.js"><link rel="modulepreload" href="road.js">
 </head>
 <body>
 <!-- loader --><div id="pre" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><style>#pre{background:#f03a1f;color:#ffe0c2;transition:opacity .5s .1s;font-family:'League Gothic',sans-serif}#pre.go{opacity:0}#pre .kerb{position:absolute;inset:auto 0 0;top:62svh;background:#2a0703}#pre .kerb i{position:absolute;inset:0 0 auto;height:clamp(2rem,5svh,4rem);background:repeating-linear-gradient(90deg,#16161a 0 clamp(2.4rem,11vw,6rem),#f6f3ec 0 calc(2*clamp(2.4rem,11vw,6rem)));clip-path:inset(0 calc(100% - var(--p,0)*100%) 0 0)}#pre p{bottom:auto;top:auto;bottom:38svh;left:calc(var(--p,0)*100%);right:auto;transform:translateX(calc(var(--p,0)*-100%));margin:0;padding:0 .12em}#pre [data-p]{min-width:0;font-weight:400;font-size:clamp(5rem,min(24vw,34svh),16rem);line-height:.98}#pre button{font-family:'Hanken Grotesk',sans-serif}</style>
@@ -17,18 +17,19 @@
 <script>PRE={extra:.8,out:650,draw(p,e){e.style.setProperty('--p',p)}}</script><script src="../shared/js/preload.js"></script><!-- /loader -->
 <main id="top">
 <div id="road"><div class="stage">
-<canvas role="img" aria-label="A black bicycle with orange stripes riding past giant words standing on the road: Kerb, bump, rain, hill, turn"></canvas>
+<canvas role="img" aria-label="A bicycle riding past giant words standing on the road: Kerb, bump, rain, hill, turn. Its paint changes with every colour it enters, and six of them stand in line at the end"></canvas>
 <header><a class="mark" href="#top" aria-label="Kerb, back to the start">Kerb</a><a class="buy" href="#fit">Reserve</a></header>
 <section class="cap on" data-w="0"><h1>Built for bad roads.</h1><p>For speed bumps, for rain, and for the hill at the end of your street.</p><a class="go" href="#fit">Reserve yours for £790</a></section>
 <section class="cap" data-w="1"><h2>The fork takes the bump.</h2><p>100 mm of suspension up front, so your hands don’t.</p></section>
 <section class="cap" data-w="2"><h2>Rain stays on the road.</h2><p>Full mudguards front and rear. You arrive dry.</p></section>
 <section class="cap" data-w="3"><h2>The hill home got easier.</h2><p>Nine gears. Change down and keep pedalling.</p></section>
 <section class="cap" data-w="4"><h2>Turns on a tight corner.</h2><p>Wide bars, and disc brakes that bite in the wet.</p></section>
-<section class="cap fit" data-w="5" aria-labelledby="ft"><h2 id="ft">Make it fit you.</h2>
-<fieldset class="paint"><legend>Colour</legend>
-<label><input type="radio" name="paint" value="0" checked><i style="--c:#26272c;--a:#ff5a1f"></i><span>Asphalt</span></label><label><input type="radio" name="paint" value="1"><i style="--c:#d8290f;--a:#fff4e0"></i><span>Chilli</span></label><label><input type="radio" name="paint" value="2"><i style="--c:#f3ead8;--a:#ff5a1f"></i><span>Cream</span></label><label><input type="radio" name="paint" value="3"><i style="--c:#0f7a4c;--a:#ffc62e"></i><span>Moss</span></label></fieldset>
-<div class="tall"><label for="h">Your height <output id="hv" for="h">170 cm</output></label><input id="h" type="range" min="150" max="195" value="170"><p id="sz" aria-live="polite"></p></div>
-<a class="go" href="#book">Reserve this one</a></section>
+<section class="cap" data-w="5"><h2>Six paints, one bike.</h2><p>They all ride the same. Pick the one you want to be seen on.</p></section>
+<section class="cap fit" data-w="6" aria-labelledby="ft">
+<div class="pick"><div class="name"><button class="arr" type="button" data-d="-1" aria-label="Previous colour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><h2 id="ft" aria-live="polite">Chilli</h2><button class="arr" type="button" data-d="1" aria-label="Next colour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>
+<fieldset class="paint"><legend>Colour</legend><label><input type="radio" name="paint" value="0" aria-label="Asphalt"><i style="--c:#26272c;--a:#ff5a1f"></i></label><label><input type="radio" name="paint" value="1" aria-label="Cobalt"><i style="--c:#1f45dc;--a:#fff4e0"></i></label><label><input type="radio" name="paint" value="2" aria-label="Raincoat"><i style="--c:#ffc21a;--a:#1b1b20"></i></label><label><input type="radio" name="paint" value="3" aria-label="Rose"><i style="--c:#ff86b4;--a:#fff4e0"></i></label><label><input type="radio" name="paint" value="4" aria-label="Moss"><i style="--c:#0c6a4a;--a:#ffd9a0"></i></label><label><input type="radio" name="paint" value="5" aria-label="Chilli" checked><i style="--c:#e2300f;--a:#fff4e0"></i></label></fieldset></div>
+<div class="tall"><label for="h">Your height <output id="hv" for="h">170 cm</output></label><input id="h" type="range" min="150" max="195" value="170"></div>
+<div class="end"><p id="sz" aria-live="polite"></p><a class="go" href="#book">Reserve this one</a></div></section>
 <button class="seat" type="button" tabindex="-1" aria-hidden="true"></button>
 </div><span id="fit"></span></div>
 <section id="book"><form novalidate><h2>At your door in a week.</h2><p id="sum"></p>
