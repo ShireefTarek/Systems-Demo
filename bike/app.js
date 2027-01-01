@@ -1,6 +1,7 @@
 import * as T from '../shared/js/three.plus.min.js';
 import ABC, { TURN } from './letters.js';
 import tarmac from './road.js';
+import { GLSL, sunU, fitSun, soften } from './shade.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x) };
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches, cv = $('.stage canvas'), root = document.documentElement;
 
@@ -55,14 +56,14 @@ const pic = async u => { const b = await (await fetch('assets/' + u + '.webp')).
 const near = (list, i) => { for (let d = 0; d < list.length; d++) { const a = list[i - d], b = list[(i + d) % list.length]; if (a) return a; if (b) return b } };
 
 /* ---------- the stage ---------- */
-let rend, scene, cam, bike, line = [], seatPic, metal, tex, rest, letters = [], sun, group, wall, road, ground, rain, drops, homes = [], shelves = [], ok = true;
+let rend, scene, cam, bike, line = [], seatPic, metal, tex, rest, letters = [], sun, group, wall, road, ground, rain, drops, homes = [], shelves = [], shade, ok = true;
 const band = `uniform vec3 uC[6];uniform float uB[5];vec3 world(vec2 p){float x=p.x+p.y*.2;vec3 c=uC[0];for(int i=0;i<5;i++){float w=fwidth(x);c=mix(c,uC[i+1],smoothstep(-w,w,x-uB[i]));}return c;}`;
-const flat = (key, shade) => new T.ShaderMaterial({ uniforms: { uC: { value: WORLD.map(w => { const h = parseInt(w[key].slice(1), 16); return new T.Vector3(h >> 16, h >> 8 & 255, h & 255).multiplyScalar(1 / 255) }) }, uB: { value: [0, 0, 0, 0, 0] }, uV: { value: new T.Vector4(0, 0, 1, 1) } }, vertexShader: 'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}', fragmentShader: `varying vec3 w;uniform vec4 uV;${band}void main(){vec3 c=world(w.xy);${shade}gl_FragColor=vec4(c,1.);}` });
+const flat = (key, look) => new T.ShaderMaterial({ uniforms: { ...sunU, uMap: { value: null }, uTo: { value: new T.Matrix4() }, uBack: { value: 2.95 }, uHigh: { value: 99 }, uC: { value: WORLD.map(w => { const h = parseInt(w[key].slice(1), 16); return new T.Vector3(h >> 16, h >> 8 & 255, h & 255).multiplyScalar(1 / 255) }) }, uB: { value: [0, 0, 0, 0, 0] }, uV: { value: new T.Vector4(0, 0, 1, 1) } }, vertexShader: 'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}', fragmentShader: `varying vec3 w;uniform vec4 uV;uniform sampler2D uMap;uniform mat4 uTo;uniform float uBack,uHigh;${shade}${band}void main(){vec3 c=world(w.xy);${look}gl_FragColor=vec4(c,1.);}` });
 const sign = () => { const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 1024; c.height = 256; g.font = "250px 'League Gothic'"; g.letterSpacing = '20px'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText(NAME, 522, 138); return c };
 const make = () => {
-  rend = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); rend.shadowMap.enabled = true; rend.shadowMap.type = T.PCFShadowMap;
-  scene = new T.Scene(); cam = new T.PerspectiveCamera(30, 1, .5, 120); scene.add(new T.HemisphereLight('#ffffff', '#d9cfc6', 1.75)); sun = new T.DirectionalLight('#ffffff', 2.3); sun.castShadow = true; const m = W < 700 ? 1024 : 2048; sun.shadow.mapSize.set(m, m); Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -4, near: 1, far: 30 }); sun.shadow.bias = -.0008; sun.shadow.normalBias = .02; sun.shadow.radius = 3; scene.add(sun, sun.target);
-  wall = new T.Mesh(new T.PlaneGeometry(1, 1), flat('sky', 'vec2 r=(w.xy-uV.xy)/uV.zw;float v=smoothstep(.02,.9,dot(r,r))*(1.-step(.88,min(c.r,min(c.g,c.b))));c=mix(c+.035,c*c*.78+c*.08,v*.9);')); wall.position.z = -8; scene.add(wall);
+  rend = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); rend.shadowMap.enabled = true; rend.shadowMap.type = 0; /* plain depth: the softening is done in shade.js */ shade = W < 700 ? GLSL(9, 14) : GLSL(14, 26);
+  scene = new T.Scene(); cam = new T.PerspectiveCamera(30, 1, .5, 120); scene.add(new T.HemisphereLight('#ffffff', '#d9cfc6', 1.75)); sun = new T.DirectionalLight('#ffffff', 2.3); sun.castShadow = true; const m = W < 700 ? 1024 : 2048; sun.shadow.mapSize.set(m, m); Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -4, near: 1, far: 30 }); sun.shadow.bias = -.0008; sun.shadow.normalBias = .02; scene.add(sun, sun.target);
+  wall = new T.Mesh(new T.PlaneGeometry(1, 1), flat('sky', 'vec2 r=(w.xy-uV.xy)/uV.zw;float v=smoothstep(.02,.9,dot(r,r))*(1.-step(.88,min(c.r,min(c.g,c.b))));c=mix(c+.035,c*c*.78+c*.08,v*.9);/* the letters and the bike leave a soft shadow on it, as if it stood just behind them */vec3 q=mix(cameraPosition,w,(cameraPosition.z+uBack)/(cameraPosition.z-w.z));float s=q.y>uHigh?0.:1.-softShadow(uMap,vec2(1.),1.,-.0008,0.,uTo*vec4(q,1.)),pale=smoothstep(.8,.94,min(c.r,min(c.g,c.b)));c=mix(c,mix(c*c*.5+c*.2,c*.86,pale),s*.82);')); wall.onBeforeRender = () => { const u = wall.material.uniforms; u.uMap.value = sun.shadow.map.depthTexture; u.uTo.value.copy(sun.shadow.matrix) }; wall.position.z = -8; scene.add(wall);
   const hx = h => { const n = parseInt(h.slice(1), 16); return new T.Vector3(n >> 16, n >> 8 & 255, n & 255).multiplyScalar(1 / 255) };
   const vert = 'varying vec2 u;void main(){u=vec2(uv.x,1.-uv.y);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', lay = map => { const t = new T.Texture(); t.flipY = false; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; if (map) { t.image = map; t.needsUpdate = true } return t };
   tex = lay(); rest = lay(); const logo = lay(sign()), plates = lay(metal), sky = WORLD.map(w => hx(w.sky)), wipe = { value: [0, 0, 0, 0, 0] }, glint = { value: 0 }, head = { value: new T.Vector2() }, frag = big => `varying vec2 u,w;uniform sampler2D t,uW,uD;uniform vec3 uP[6],uA[6],uS[6];uniform float uB[5],uG;uniform vec2 uH;void main(){
@@ -87,12 +88,14 @@ void main(){if(texture2D(t,u).a<.42)discard;gl_FragColor=pack(.5*z.x/z.y+.5);}` 
   const card = (w, h, t, order, big, P, A) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), skin(t, big, P, A)); m.material.shadowSide = T.DoubleSide; m.customDepthMaterial = cast(t); m.castShadow = true; m.renderOrder = order; return m };
   // the bike being ridden, with three more waiting on either side of it
   const seatTex = lay(seatPic); for (let j = -3; j <= 3; j++) { const P = { value: [] }, A = { value: [] }, m = card(3.36, 2, j ? rest : tex, 3, true, P, A), s = card(.66, .98, seatTex, 2, false, P, A); m.geometry.translate(0, .9825, 0); m.add(s); scene.add(m); line.push({ m, s, j, P, A }) } bike = line[3].m; O.wipe = wipe; O.glint = glint; O.head = head; O.hx = hx; dress();
-  road = tarmac(rend, WORLD.map(w => hx(w.earth)), .62); ground = road.U; ground.uSky.value = hx(WORLD[2].sky)
+  road = tarmac(rend, WORLD.map(w => hx(w.earth)), .62, shade); ground = road.U; ground.uSky.value = hx(WORLD[2].sky)
 };
 const dress = () => { if (!line.length) return; const v = PAINT.map(p => [O.hx(p[0]), O.hx(p[1])]); for (const { j, P, A } of line) { const n = ((sel + j) % Q + Q) % Q; P.value = v.map((c, i) => j || i === 5 ? v[n][0] : c[0]); A.value = v.map((c, i) => j || i === 5 ? v[n][1] : c[1]) } for (const { skin, j } of homes) { const n = ((sel + j) % Q + Q) % Q, c = n === 5 ? '#26262c' : WORLD[n].sky; skin[0].color.set(c); skin[1].color.set(c).multiplyScalar(.5) } dirty = 2 };
+const matt = color => { const m = new T.MeshLambertMaterial({ color }); m.onBeforeCompile = s => soften(s, shade); return m };
 const quads = () => { const p = [], n = [], c = [], k = []; return { add(a, b, d, e, nn, col, kind = 4) { p.push(...a, ...b, ...d, ...a, ...d, ...e); for (let i = 0; i < 6; i++) { n.push(...nn); c.push(...col); k.push(kind, !kind && i < 2 || !kind && i === 3 ? 1 : 0) } }, geo() { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(n, 3)); g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); g.setAttribute('kd', new T.Float32BufferAttribute(k, 2)); return g } } };
 const lin = h => { const c = new T.Color(h); return [c.r, c.g, c.b] };
 const build = () => {
+  O.sb = 0;
   if (group) { scene.remove(group); group.traverse(o => o.geometry && o.geometry.dispose()) } group = new T.Group(); scene.add(group);
   const top = quads(), B = .62, black = lin('#17171b'), white = lin('#f6f3ec'), tar = lin('#5a5a62'), snow = lin('#f3f2ee'), edge0 = lin(P ? '#efede8' : '#e6e4dd'), out = OUT = Math.round((END - (P ? 6.4 : 3 * SLOT + 2.6)) / B) * B, zf = .55, zb = -2.3, x1 = END + 18, st = .05; let x = X0 + .5;
   while (x < x1) { // kerb blocks painted like every pavement in Cairo, tarmac behind them, a rougher road in front
@@ -103,15 +106,16 @@ const build = () => {
   const way = new T.Mesh(top.geo(), road); way.receiveShadow = true; way.frustumCulled = false; group.add(way);
   // every word is standing on the road behind the bike, one mesh per letter, hinged where it meets the ground
   const set = ABC[P ? 'tall' : 'wide'], SZ = P ? .0041 : .00335, DEEP = .8; letters = [];
-  const cut = (c, sx, S, skin) => { const [adv, ...rings] = set[c], [shape, ...holes] = rings.map((d, q) => { const s = q ? new T.Path() : new T.Shape(); for (const [, k, v] of d.matchAll(/([MLQ])([^MLQ]+)/g)) { const p = v.split(' ').map((z, j) => j % 2 ? z * S : (z - adv / 2) * sx); k === 'M' ? s.moveTo(...p) : k === 'L' ? s.lineTo(...p) : s.quadraticCurveTo(...p) } return s }); shape.holes = holes; const m = new T.Mesh(new T.ExtrudeGeometry(shape, { depth: DEEP, bevelEnabled: false, curveSegments: 9 }).translate(0, 0, -DEEP), skin); m.castShadow = m.receiveShadow = true; return m }, inks = (a, b) => [new T.MeshLambertMaterial({ color: a }), new T.MeshLambertMaterial({ color: b })];
+  const cut = (c, sx, S, skin) => { const [adv, ...rings] = set[c], [shape, ...holes] = rings.map((d, q) => { const s = q ? new T.Path() : new T.Shape(); for (const [, k, v] of d.matchAll(/([MLQ])([^MLQ]+)/g)) { const p = v.split(' ').map((z, j) => j % 2 ? z * S : (z - adv / 2) * sx); k === 'M' ? s.moveTo(...p) : k === 'L' ? s.lineTo(...p) : s.quadraticCurveTo(...p) } return s }); shape.holes = holes; const m = new T.Mesh(new T.ExtrudeGeometry(shape, { depth: DEEP, bevelEnabled: false, curveSegments: 9 }).translate(0, 0, -DEEP), skin); m.castShadow = m.receiveShadow = true; return m }, inks = (a, b) => [matt(a), matt(b)];
   WORLD.forEach(({ word, face, side }, i) => {
     if (!word) return; const S = SZ * (i === 3 && !P ? .8 : 1), gap = P ? 24 : 70, total = [...word].reduce((s, c) => s + set[c][0] + gap, -gap), sx = P ? Math.min(4.7 / total, S) : Math.min(7.9 / total, S * 1.12), x = mids[i], g = new T.Group(), skin = inks(face, side); let at = -total / 2;
     [...word].forEach((c, n) => { const adv = set[c][0], m = cut(c, sx, S, skin); m.position.set((at + adv / 2) * sx, 0, -1.4); at += adv + gap; g.add(m); letters.push({ m, i, n }) });
     g.position.set(x + (i === 3 ? .2 : 0), i === 2 ? H_(stops[2] - 1) - .12 : i === 1 ? H_(stops[1]) : H_(x), 0); if (i === 3) g.rotation.z = Math.atan((H_(x + 1) - H_(x - 1)) / 2); group.add(g)
   });
+  O.tall = 1.3 + Math.max(...letters.map(({ m }) => { m.geometry.computeBoundingBox(); return m.geometry.boundingBox.max.y }));
   // the line-up: on wide screens six letters, one behind each bike, in the colour of the world it came from; on phones two shelves cut from the same kerb
   homes = []; shelves = []; const y0 = H_(END);
-  if (!P) { const m = new T.Mesh(new T.BoxGeometry(SLOT * 6 + .2, .95, 1.6), new T.MeshLambertMaterial({ color: '#eceae3' })); m.receiveShadow = m.castShadow = true; m.position.set(END - SLOT / 2, 0, -2.55); m.y0 = y0 + .475; group.add(m); shelves.push(m); [...'CHOOSE'].forEach((c, n) => { const S = SZ * 1.82, skin = inks('#fff', '#fff'), m = cut(c, Math.min(3.2 / set[c][0], S * 1.1), S, skin); m.position.set(END + (n - 3) * SLOT + .1, y0 + .95, -1.95); group.add(m); letters.push({ m, i: 5, n }); homes.push({ skin, j: n - 3 }) }) }
+  if (!P) { const m = new T.Mesh(new T.BoxGeometry(SLOT * 6 + .2, .95, 1.6), matt('#eceae3')); m.receiveShadow = m.castShadow = true; m.position.set(END - SLOT / 2, 0, -2.55); m.y0 = y0 + .475; group.add(m); shelves.push(m); [...'CHOOSE'].forEach((c, n) => { const S = SZ * 1.82, skin = inks('#fff', '#fff'), m = cut(c, Math.min(3.2 / set[c][0], S * 1.1), S, skin); m.position.set(END + (n - 3) * SLOT + .1, y0 + .95, -1.95); group.add(m); letters.push({ m, i: 5, n }); homes.push({ skin, j: n - 3 }) }) }
   else for (const i of [1, 2]) { const g = quads(), a = -SLOT * .5 - .12, e = SLOT * 1.5 + .12, z = -.35, zb = -2; for (let x = a; x < e - 1e-4;) { const n = Math.min(e, (Math.floor((x + END) / B + 1e-4) + 1) * B - END), c = Math.floor((x + END + 1e-3) / B) & 1 ? white : black; g.add([x, -.3, z], [n, -.3, z], [n, 0, z], [x, 0, z], [0, 0, 1], c, 0); g.add([x, 0, z], [n, 0, z], [n, 0, zb], [x, 0, zb], [0, 1, 0], c, 1); x = n }
     const m = new T.Mesh(g.geo(), road); m.castShadow = m.receiveShadow = true; m.position.set(END, 0, 0); m.y0 = y0 + i * 2.72; group.add(m); shelves.push(m) }
   dress();
@@ -123,7 +127,7 @@ const build = () => {
 };
 
 /* ---------- one picture ---------- */
-let cur = -1, dirty = 2, sel = 5, slide = 0, seat = 0, seatTo = 0, mx = 0, mxTo = 0, inkNow = '', shown = null, idle = 0; const mtx = new T.Matrix4(), O = { w: 0, in: 0 };
+let cur = -1, dirty = 2, sel = 5, slide = 0, seat = 0, seatTo = 0, mx = 0, mxTo = 0, inkNow = '', shown = null, idle = 0; const mtx = new T.Matrix4(), O = { w: 0, in: 0, sharp: 2, ms: 16, n: 0 };
 const useTex = b => { if (b && b !== shown) { shown = b; if (tex.image && (tex.image.width !== b.width)) tex.dispose(); tex.image = b; tex.needsUpdate = true; return true } };
 const wait = b => { if (rest.image) rest.dispose(); rest.image = b; rest.needsUpdate = true };
 const draw = (now, dt) => {
@@ -134,7 +138,7 @@ const draw = (now, dt) => {
   const cy = P || fr < .5 ? (H_(c - 1.2) + H_(c + 1.2) + base) / 3 : (H_(c - 2) + H_(c + 2) + base) / 3, t = Math.tan(15 * Math.PI / 180), d = vw / (2 * t * W / H), lift = .15 * d; cam.position.set(c + mx * vw * .035, cy + lift, d); const road = .5 + .5 * (lift / (d * t)); cam.setViewOffset(W, H, 0, (road - fr) * H, W, H); cam.lookAt(c + mx * vw * .035, cy + lift, -50);
   const vh = 2 * t * (d + 8); wall.scale.set(vh * W / H * 1.3, vh * 2, 1); wall.position.x = cam.position.x; wall.position.y = cam.position.y; const k = (d + 8) / d; wall.material.uniforms.uB.value = wall.base.map(b => cam.position.x + (b - cam.position.x) * k + cy * SL); wall.material.uniforms.uV.value.set(cam.position.x, cy + 1.9 - (k - 1) * lift, vw * k * .62, vw * H / W * k * .72);
   { const off = SL * (cy + lift * (1 - 1 / k)); O.wipe.value = wall.base.map(b => b + off); O.glint.value = .5 + .62 * Math.sin(roll * 1.15 + (cam.position.x - x) * .5); O.head.value.set(-2.5 * steer, 2.4 * steer); ground.uEye.value.copy(cam.position) }
-  const up = P ? ss(show[0], show[1], cur) * (1 - ss(show[2], show[3], cur)) : ss(show[0] - .15, show[0] + .1, cur) * (1 - ss(show[2] + .2, show[3] + .1, cur)); for (const m of shelves) { m.visible = up > 0; m.position.y = m.y0 + (1 - up) * (P ? 9 : -1) }
+  const up = P ? ss(show[0], show[1], cur) * (1 - ss(show[2], show[3], cur)) : ss(show[0] - .15, show[0] + .1, cur) * (1 - ss(show[2] + .2, show[3] + .1, cur)); for (const m of shelves) { m.visible = up > 0; m.position.y = m.y0 + (1 - up) * (P ? 9 : -1) } wall.material.uniforms.uBack.value = P && up > 0 ? 2.03 : 2.95; wall.material.uniforms.uHigh.value = cur < show[0] - .2 ? cy + O.tall : 99;
   for (const { m, s, j } of line) { // the others wait a step further back; whichever one is in the middle comes forward and gets the saddle height
     const o = j + slide, u = Math.min(1, Math.abs(o)), X = (j ? END : x) + o * SLOT;
     if (P && j && j !== 1 && cur < show[3]) { // on a phone these four come down on the shelves
@@ -142,7 +146,7 @@ const draw = (now, dt) => {
     m.visible = !j || o > -3.4 && o < 2.6 && Math.abs(X - cam.position.x) < vw * .56 + 2; if (!m.visible) continue;
     m.position.set(X, j ? H_(END) : base, -1.1 * ss(0, 1, u)); if (j) m.material.uniforms.t.value = m.customDepthMaterial.uniforms.t.value = Math.abs(slide) > .002 ? tex : rest; const h = seat * (1 - u); s.position.set(-.56 - h * .2871 / 400, 1.3675 + h * .9579 / 400, 0)
   }
-  const sb = Math.max(7, vw * .62); if (Math.abs(sb - O.sb) > .2 || !O.sb) { O.sb = sb; Object.assign(sun.shadow.camera, { left: -sb, right: sb }); sun.shadow.camera.updateProjectionMatrix() }
+  const sb = Math.max(7, vw * .62); if (Math.abs(sb - O.sb) > .2 || !O.sb) { O.sb = sb; Object.assign(sun.shadow.camera, { left: -sb, right: sb, top: P ? 11 : 7 }); sun.shadow.camera.updateProjectionMatrix(); fitSun(sun) }
   { const f = vw > 14 ? c : x; sun.position.set(f - 4.2, base + 7.5, 9.5); sun.target.position.set(f + .4, base + 1, -1) }
   for (const { m, i, n } of letters) { // letters lie flat on the ground and stand up one after the other as the bike gets there
     const t = i === 5 ? clamp((cur - show[0] - n * .05) / .3) * clamp((show[2] + .32 - cur) / .24) : still ? 1 : i ? clamp((cur - (1.15 + (i - 1) * 2 - .62 + n * .085)) / .44) : O.in ? clamp((now - O.t0 - 420 - n * 130) / 620) * (O.t0 ? 1 : 0) : 1, u = t - 1, p = t ? 1 + 2.3 * u ** 3 + 1.3 * u * u : 0;
@@ -161,12 +165,17 @@ const draw = (now, dt) => {
   if (on === 6) { const s = H / (vw * H / W), g = $('.seat'); O.s = s; g.style.opacity = Math.abs(slide) < .02 ? 1 : 0; g.style.width = .6 * s + 'px'; g.style.transform = `translate(${W / 2 + (x - .59 - seat * .3 / 400 - cam.position.x) * s}px,${fr * H - (1.78 + seat / 400) * s}px) translate(-50%,-50%)` }
 };
 let prev = 0; const tick = now => {
-  requestAnimationFrame(tick); const dt = Math.min(now - prev, 60); prev = now; if (!ok || !O.open && O.ready) return; const goal = clamp(scrollY / H, 0, len + 1);
+  requestAnimationFrame(tick); const gap = now - prev, dt = Math.min(gap, 60); prev = now; if (!ok || !O.open && O.ready) return; const goal = clamp(scrollY / H, 0, len + 1);
   if (scrollY / H > len + 1.02) return;
   const d = Math.min(goal, len) - cur; if (Math.abs(d) > .0004) { cur += still ? d : d * (1 - Math.exp(-dt / 95)); dirty = 2 } if (slide) { slide = Math.abs(slide) < .0015 || still ? 0 : slide * Math.exp(-dt / 210); dirty = 2 } const e = seatTo - seat; if (Math.abs(e) > .2) { seat += e * (1 - Math.exp(-dt / 70)); dirty = 2 } const m = mxTo - mx; if (O.in) { O.in = O.t0 ? Math.max(0, 1 - (now - O.t0) / 1700) ** 3 : 1; if (now - O.t0 > 1750 || cur > .5) O.in = 0; dirty = 2 } if (Math.abs(m) > .002) { mx += m * .08; dirty = 2 }
-  if (dirty > 0 || O.busy) { draw(now, dt); dirty-- }
+  if (dirty > 0 || O.busy) {
+    // a phone that cannot keep up gets a slightly less sharp picture, and keeps its smooth scrolling
+    if (O.drew && O.calm && gap < 250) { O.ms += (gap - O.ms) * .08; if (++O.n > 30 && O.ms > 38 && O.sharp > 1.2) { O.sharp = O.sharp > 1.6 ? 1.5 : 1.15; O.n = 0; O.ms = 16; sharp() } }
+    draw(now, dt); dirty--; O.drew = true
+  } else O.drew = false;
 };
-const size = () => { const w = cv.clientWidth, h = $('.stage').clientHeight, flip = P !== undefined && (w < h) !== P, first = P === undefined, small = !first && !flip && w === W && Math.abs(h - H) < 140; if (small && h === H) return; W = w; H = h; if (first || flip) { lay(); build() } plan(); rend.setPixelRatio(Math.min(devicePixelRatio || 1, W > 2200 ? 1.25 : 2)); rend.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); dirty = 2 };
+const sharp = () => { rend.setPixelRatio(Math.min(devicePixelRatio || 1, W > 2200 ? 1.25 : 2, O.sharp)); rend.setSize(W, H, false) };
+const size = () => { const w = cv.clientWidth, h = $('.stage').clientHeight, flip = P !== undefined && (w < h) !== P, first = P === undefined, small = !first && !flip && w === W && Math.abs(h - H) < 140; if (small && h === H) return; W = w; H = h; if (first || flip) { lay(); build() } plan(); sharp(); cam.aspect = W / H; cam.updateProjectionMatrix(); dirty = 2 };
 
 /* ---------- paint, size, booking ---------- */
 const range = $('#h'), kit = () => { const v = +range.value, z = v < 163 ? 'S' : v < 179 ? 'M' : 'L', inch = Math.round(v / 2.54); $('#hv').textContent = `${v} cm (${inch / 12 | 0}\u2032${inch % 12}\u2033)`; $('#sz').innerHTML = `Your frame <b>${z}</b>`; seatTo = (v - 170) * 3; $('#sum').textContent = `Kerb in ${PAINT[sel][2]}, size ${z}, saddle set for ${v} cm.`; return z };
@@ -190,5 +199,5 @@ const PRE = window.PRE || {}, say = f => PRE.report && PRE.report(f);
   addEventListener('resize', () => ok && size()); new ResizeObserver(() => ok && size()).observe($('.stage')); requestAnimationFrame(tick);
   await (PRE.opened || Promise.resolve()); O.open = true; O.t0 = performance.now() + 150; dirty = 3; if (!ok) return;
   const rest = Array.from({ length: N }, (_, i) => i).filter(i => i % 6).sort((a, b) => a % 2 - b % 2 || a - b), get = async (l, i, u) => { l[i] = await pic(u); dirty = 2 };
-  const jobs = [async () => { hd.r = await pic('r00-hd'); wait(hd.r); dirty = 2 }, ...rest.map(i => () => get(ride, i, r(i))), ...Array.from({ length: M }, (_, i) => () => get(turn, i, t(i))), async () => { hd.t = await pic('t09-hd') }]; const go = async () => { while (jobs.length) await jobs.shift()().catch(() => { }) }; go(); go(); go()
+  const jobs = [async () => { hd.r = await pic('r00-hd'); wait(hd.r); dirty = 2 }, ...rest.map(i => () => get(ride, i, r(i))), ...Array.from({ length: M }, (_, i) => () => get(turn, i, t(i))), async () => { hd.t = await pic('t09-hd') }]; const go = async () => { while (jobs.length) await jobs.shift()().catch(() => { }) }; Promise.all([go(), go(), go()]).then(() => { O.calm = true })
 })();

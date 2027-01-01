@@ -1,4 +1,5 @@
 import * as T from '../shared/js/three.plus.min.js';
+import { soften } from './shade.js';
 /* Asphalt and worn kerb paint made of noise: stones, patches, cracks and stains are worked out on the graphics card once, then tiled.
    The tiling simplex noise is psrnoise from webgl-noise, https://github.com/stegu/webgl-noise
    Copyright (c) 2016 Stefan Gustavson, 2011 Ashima Arts. MIT license: free to use, copy, modify and distribute, provided this notice is kept; provided "as is", without warranty. */
@@ -67,11 +68,11 @@ const bake = (rend, frag, n) => {
 };
 
 /* one material for everything the wheels touch. kd.x: 0 kerb face, 1 kerb top, 2 road behind, 3 road in front, 4 clean studio floor; kd.y: how far down the kerb */
-export default (rend, colours, block) => {
+export default (rend, colours, block, shade) => {
   const n = 1024, U = { uM: { value: bake(rend, FINE, n) }, uF: { value: bake(rend, WIDE, n) }, uC: { value: colours }, uB: { value: [0, 0, 0, 0, 0] }, uT: { value: .4 }, uSky: { value: null }, uEye: { value: new T.Vector3() } };
-  const m = new T.MeshLambertMaterial({ vertexColors: true });
+  const m = new T.MeshLambertMaterial({ vertexColors: true, shadowSide: T.DoubleSide });
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, U);
+    Object.assign(s.uniforms, U); soften(s, shade, 'vk.x>2.5&&vk.x<3.5');
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 kd;varying vec2 vk;varying vec3 rw;').replace('#include <begin_vertex>', '#include <begin_vertex>\nrw=(modelMatrix*vec4(position,1.)).xyz;vk=kd;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 varying vec2 vk;varying vec3 rw;uniform sampler2D uM,uF;uniform vec3 uC[6],uSky,uEye;uniform float uB[5],uT;vec4 mi,ma;float wet,paper;vec3 ground;`)
